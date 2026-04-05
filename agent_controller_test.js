@@ -80,7 +80,7 @@ const CFG = {
     vMaxScale: 1.0,
     vMaxCap: 6.0,
     steeringScale: 0.62,
-    alphaOffset: -0.10,
+    alphaOffset: -0.08,
   },
 
   // Reset/teleport detection
