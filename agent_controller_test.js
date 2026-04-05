@@ -108,13 +108,15 @@ const CFG_UNIVERSAL_BEST = JSON.parse(JSON.stringify(CFG));
 // Per-track parameter overrides derived from experiment history.
 // trackId: 0=S-Curve, 1=Figure-ish, 2=Grand Prix, -1/unknown → fallback to CFG_UNIVERSAL_BEST
 const CFG_TRACK_OVERRIDES = {
-  0: { fixedInputCalib: { alphaOffset: -0.10 } }, // S-Curve: alphaOffset -0.10 (+1 acc, P3-H2 KEPT)
-  1: {   // Figure-ish: vSoft 0.70 (KEPT P3-H1)
+  0: { fixedInputCalib: { alphaOffset: -0.10 } }, // S-Curve
+  1: {  // Figure-ish
     vSoft: 0.70,
   },
-  2: {   // Grand Prix: heading combo + steeringScale + alphaOffset (KEPT P3-H1)
-    kH: 1.55, kPH: 0.15, betaHeading: 0.25,
-    fixedInputCalib: { steeringScale: 0.52, alphaOffset: -0.10 },  // P4-H1 KEPT: +7 total (acc+5, smooth+2)
+  2: {  // Grand Prix
+    kH: 1.55,
+    kPH: 0.15,
+    betaHeading: 0.25,
+    fixedInputCalib: { steeringScale: 0.52, alphaOffset: -0.10, lookaheadScale: 0.95 },
   },
 };
 
