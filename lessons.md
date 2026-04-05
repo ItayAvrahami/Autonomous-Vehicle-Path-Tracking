@@ -1,0 +1,110 @@
+# Ottopia Autoresearch — Lessons & Insights
+> Key decisions, discoveries, and "never do this" rules.
+> Read this at the START of every session before picking the next hypothesis.
+
+---
+
+## Controller Architecture (must understand before tuning)
+
+```
+alphaEff = clamp(alphaUI + CFG.fixedInputCalib.alphaOffset, 0, 1)
+    default alphaUI = 0.35
+
+steerSmooth = (1 - alphaEff) * prevSteering + alphaEff * steerCmd   ← EMA BEFORE rate limiter
+dSteer = clamp(steerSmooth - prevSteering, -maxSteerStep, +maxSteerStep)  ← rate limiter
+finalSteer = prevSteering + dSteer
+
+throttleSmooth = (1 - throttleAlpha) * prevThrottle + throttleAlpha * throttleRaw
+```
+
+**Key insight:** EMA comes BEFORE the rate limiter. The rate limiter is the hard safety cap.
+Adding smoothing AFTER the rate limiter = too laggy = collision risk.
+
+---
+
+## Confirmed Sweet Spots (Session 1)
+
+| Parameter | Original | Best | Notes |
+|-----------|---------|------|-------|
+| `throttleAlpha` | 0.30 | **0.60** | More responsive speed on curves → better accuracy |
+| `alphaOffset` | 0.085 | **-0.10** | Effective alpha = 0.25; lower = smoother steering |
+| `steeringScale` | 0.62 | 0.62 | No gain found below 0.62 |
+| `maxSteerStep` | 0.07 | 0.07 | **DO NOT REDUCE** — see "Never Do" below |
+
+---
+
+## What Works
+
+1. **Reducing steering EMA alpha (lower alphaOffset)** → reduces jerk → better smoothness AND accuracy simultaneously. Sweet spot at alpha=0.25. Going lower (0.20) crashes accuracy.
+2. **More responsive throttle (higher throttleAlpha)** → faster speed adaptation on curves → better accuracy. Sweet spot at 0.60. Diminishing returns beyond 0.75.
+3. **Throttle responsiveness and steering smoothness are synergistic** — they improved together more than individually.
+
+---
+
+## What Doesn't Work
+
+| Change | Why it fails |
+|--------|-------------|
+| `maxSteerStep` < 0.07 | Rate limiter is load-bearing. Reducing it kills accuracy (-162 pts) |
+| `betaHeading` higher (0.4) | More lag on heading estimate → accuracy loss |
+| `kH` higher (1.85) | Oscillation on curves → accuracy crash |
+| `betaPos` higher (0.30) | Noisier position estimate → worse Figure-ish and Grand Prix |
+| `kTurnSlow` higher (0.65) | Too slow on straight sections → accuracy loss |
+| 2nd EMA AFTER rate limiter | Controller too laggy → **COLLISION** on Grand Prix |
+| `steeringScale` lower (0.55) | No meaningful gain (±1 pt = noise) |
+
+---
+
+## Non-Binding Parameters (don't waste experiments here)
+
+- `lookaheadMax` — effective lookahead = `1.5 + 0.2 * speed`. At max speed 6.0 → 2.7m. `lookaheadMax=4.5` is NEVER reached.
+- `lookaheadMin` — tested 1.5→1.2, zero difference. Not the binding constraint.
+- Conclusion: `kLookSpeed` (0.2) is the real lookahead lever if needed.
+
+---
+
+## Scoring Reality Check
+
+- `result-score` div in DOM is **CAPPED at 2000** — do NOT use it
+- Real score = sum of 4 `.rr-val` elements: `[accuracy, progress, smooth, bonus]`
+- Max: 900 + 700 + 400 + 400 = 2400/track → 7200 total
+- **Progress (700) and Completion bonus (400) are MAXED** — do not regress these
+- Run-to-run variance: ±5–10 pts per track is normal. Need >15 pt aggregate gain to be confident.
+
+---
+
+## Current Best (Session 1 end)
+
+```
+Score: 6950 / 7200
+S-Curve:    2334 (acc=872, smooth=362)
+Figure-ish: 2300 (acc=839, smooth=361)  ← largest accuracy gap
+Grand Prix: 2316 (acc=853, smooth=363)
+
+Remaining gap: ~250 pts
+  Accuracy:   (900-872)+(900-839)+(900-853) = 28+61+47 = 136 pts
+  Smoothness: (400-362)+(400-361)+(400-363) = 38+39+37 = 114 pts
+```
+
+---
+
+## Next Directions to Try (Session 2+)
+
+CFG options not yet explored:
+- `vSoft: 0.8` → try 0.70 (more eCT gain at low speed)
+- `kPH: 0.25` → try 0.15 (less path-heading oscillation → less jerk)
+- `betaSpeed: 0.10` → try 0.15 (slightly faster speed estimate)
+
+Code-level changes (higher risk, higher reward):
+- **Curvature-aware lookahead**: reduce lookahead on tight curves → better curve accuracy without jerk
+  - Change in `computeLookaheadPoint`: `lookaheadEff = base / (1 + kCurv * |curvature|)`
+- **Speed-dependent alphaOffset**: lower alpha (more smoothing) on straights, higher (more responsive) on curves
+- **Speed-dependent kCT**: increase cross-track gain at low speeds
+
+---
+
+## Session Log
+
+| Date | Sessions | Best Score | Key Finding |
+|------|----------|-----------|-------------|
+| 2026-04-05 | Session 1 | **6950** | throttleAlpha=0.60 + alphaOffset=-0.10 synergy |

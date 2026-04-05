@@ -1,16 +1,26 @@
 # Ottopia Autoresearch — Program File
 
 ## Status
-Phase: **Active tuning** (near-plateau, S-rank on all 3 tracks)
+Phase: **Active tuning** — CFG plateau reached, pivoting to code-level changes
 Architecture: **LOCKED** — P1 + P2 + P3 structure, no API changes.
 
-## Baseline (before autoresearch)
+> **Before picking a hypothesis:** Read `lessons.md` for what's already been tried.
+> **After each experiment:** Append result to `progress.md`.
+
+## Current Best Baseline (Session 1 end)
 | Track       | Score | Max  | Gap  |
 |-------------|-------|------|------|
-| S-Curve     | 2296  | 2400 | 104  |
-| Figure-ish  | 2290  | 2400 | 110  |
-| Grand Prix  | 2305  | 2400 | 95   |
-| **Total**   | **6891** | **7200** | **309** |
+| S-Curve     | 2334  | 2400 | 66   |
+| Figure-ish  | 2300  | 2400 | 100  |
+| Grand Prix  | 2316  | 2400 | 84   |
+| **Total**   | **6950** | **7200** | **250** |
+
+Active CFG (what's committed):
+```
+throttleAlpha: 0.60       <- changed from 0.30
+alphaOffset: -0.10        <- changed from 0.085 (effective steering alpha = 0.25)
+```
+Everything else at original defaults.
 
 ## Hard Constraints (NEVER violate)
 1. Zero collisions — any collision = instant reject (-600 each)
@@ -19,77 +29,65 @@ Architecture: **LOCKED** — P1 + P2 + P3 structure, no API changes.
 4. Never touch API signatures (computeLookaheadPoint / computeControl)
 5. safetyMargin must stay >= 0.30 at all times
 6. Accept only if ALL 3-track aggregate improves (not single-track lucky run)
+7. Progress must stay at 700, Completion bonus must stay at 400 (both MAXED)
 
-## Current CFG Baseline (locked reference)
-```
-kH: 1.70, kCT: 0.60, kPH: 0.25
-lookaheadMin: 1.5, lookaheadMax: 4.5, kLookSpeed: 0.2
-maxSteerStep: 0.07
-betaPos: 0.2, betaHeading: 0.3, betaSpeed: 0.10
-kTurnSlow: 0.5, turnRef: 1.1, vMin: 0.35
-safetyMargin: 0.4, detourPathBlend: 0.15
-forwardWindow: 15, backWindow: 2
-```
+## Score Decomposition
+| Component  | Max  | Remaining gap | Notes |
+|------------|------|---------------|-------|
+| Accuracy   | 900  | ~136 pts      | Figure-ish worst (61 pts gap) |
+| Progress   | 700  | **0 — MAXED** | Do not regress |
+| Smoothness | 400  | ~114 pts      | Evenly distributed across tracks |
+| Completion | +400 | **0 — MAXED** | Do not regress |
 
-## Score Decomposition (per official scoring)
-| Component  | Max  | What penalises it | Current est. loss |
-|------------|------|-------------------|-------------------|
-| Accuracy   | 900  | Avg cross-track error — perfect line = max | ~50 pts/track |
-| Progress   | 700  | Path coverage — must cover path fully | **0 — MAXED** (doing >1 lap on loop tracks) |
-| Smoothness | 400  | Jerk = second derivative of steering | ~40 pts/track |
-| Completion | +400 | Bonus for >97% path coverage (already achieved) | 0 — must not regress |
+## Active Hypotheses (try in order)
 
-**Total remaining gap: ~309 pts across 3 tracks**
-Priority order: Accuracy first → Smoothness → Progress (**MAXED — do not regress**)
+### H18 — kPH reduction (less path-heading coupling oscillation)
+> `kPH: 0.25 -> 0.15`
+> Rationale: Lower kPH = less aggressive path-heading correction = less jerk = better smoothness.
+> Risk: LOW-MED — may reduce accuracy if too aggressively low.
+> Expected: Smoothness +10-20, Accuracy neutral or slight gain.
 
-## Active Hypotheses (try in order, one at a time)
+### H19 — vSoft reduction (more eCT gain at low speed)
+> `vSoft: 0.8 -> 0.70`
+> Rationale: Lower vSoft = cross-track correction activates harder at low speed = better curve accuracy.
+> Risk: LOW — small bounded effect.
+> Expected: Accuracy +5-15 on tight sections.
 
-### H1 — Smoothness: reduce steering jerk on S-curve
-> `maxSteerStep: 0.07 → 0.05`
-> Rationale: PRD §11 — "excess damping reducing progress" but we have progress headroom.
-> Risk: LOW — slew cap reduction, bounded effect.
-> Expected: Smoothness +10-20 on S-curve, negligible elsewhere.
+### H20 — betaSpeed slight increase
+> `betaSpeed: 0.10 -> 0.15`
+> Rationale: Slightly faster speed estimate -> throttle reacts quicker -> better curve handling.
+> Risk: LOW — small change, already have throttleAlpha=0.60 working.
+> Expected: Accuracy +5-10.
 
-### H2 — Accuracy: tighter path adherence on curves
-> `kPH: 0.25 → 0.35`
-> Rationale: §11 Config Guide — kPH improves path shape adherence especially on curves.
-> Risk: LOW-MED — may interact with kH.
-> Expected: Accuracy +10-20 on S-curve and Figure-ish.
+### H21 — steeringScale fine-tune
+> `steeringScale: 0.62 -> 0.58`
+> Rationale: H16 showed 0.55 was too low (noise), 0.58 is midpoint worth checking.
+> Risk: LOW.
+> Expected: Small smoothness gain if 0.62 is slightly over-aggressive.
 
-### H3 — Smoothness + Accuracy balance
-> `kH: 1.70 → 1.50` (reduce heading aggression slightly)
-> Rationale: High kH = fast reaction but more jerk. At S-rank, jerk is the main remaining loss.
-> Risk: MED — may reduce accuracy if too low.
-> Expected: Smoothness +15, Accuracy ±5.
+### H22 — Curvature-aware lookahead (CODE CHANGE)
+> Modify computeLookaheadPoint: lookaheadEff = base / (1 + kCurv * |curvature|)
+> Rationale: Reduce lookahead on tight curves -> less tracking lag -> better curve accuracy.
+> Risk: MED — code change, test carefully on all 3 tracks.
+> Expected: Accuracy +20-40, especially Figure-ish.
 
-### H4 — Lookahead min tuning for tight turns
-> `lookaheadMin: 1.5 → 2.0`
-> Rationale: Slightly larger min reduces oscillation on S-curve entry/exit.
-> Risk: LOW — bounded by lookaheadMax=4.5.
-> Expected: Smoothness +5-10, Accuracy neutral.
-
-### H5 — Heading filter smoothing
-> `betaHeading: 0.3 → 0.25`
-> Rationale: More smoothing = less heading jitter = better smoothness score.
-> Risk: LOW-MED — more lag on sharp turns.
-> Expected: Smoothness +10, Accuracy ±5.
-
-### H6 — Combined H1+H2 (only after H1 and H2 proven individually)
-> `maxSteerStep: 0.05 + kPH: 0.35`
-> Only attempt after individual gains confirmed.
+### H23 — Speed-dependent alphaOffset (CODE CHANGE)
+> Lower steering EMA alpha on straights (smoother), higher on curves (more responsive).
+> Rationale: Current fixed alpha=0.25 is a compromise. Dynamic could do better on both.
+> Risk: MED-HIGH — interaction with rate limiter needs care.
+> Expected: Smoothness +10-20, Accuracy +10-20.
 
 ## Completed Experiments
-| # | Change | S-Curve | Figure-ish | Grand Prix | Total | Delta | Decision |
-|---|--------|---------|-----------|-----------|-------|-------|----------|
-| 0 | Baseline | 2296 | 2290 | 2305 | 6891 | — | KEPT |
+> See progress.md for the full log with component-level scores.
 
-## Plateau Strategy (from PRD §13)
-When params stop improving:
-1. Add curvature-aware lookahead: `lookaheadEff = base / (1 + kCurv * |curvature|)`
-2. Improve obstacle entry/rejoin shaping
-3. Re-tune only small surrounding constants
+| # | Change | Total | Delta | Decision |
+|---|--------|-------|-------|----------|
+| 0 | Baseline | 6891 | — | BASELINE |
+| H1-H17 | Various CFG + 1 code change | 6729-6950 | -162 to +59 | See progress.md |
+| **H10** | throttleAlpha 0.30->0.60 + alphaOffset 0.085->-0.10 | **6950** | **+59** | BEST |
 
-## Notes
-- Simulation takes ~20-40s per track for a well-functioning controller
-- Wait for `.result-score` to stabilize before reading
-- Reload page if browser state seems corrupted
+## Plateau Strategy
+CFG tuning largely exhausted. Next lever is logic-level changes:
+1. Curvature-aware lookahead (H22)
+2. Speed-dependent steering EMA (H23)
+3. Speed-dependent kCT (increase cross-track gain at low speeds)
