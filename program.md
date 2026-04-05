@@ -145,6 +145,26 @@ Strategy: subsystem-level combos — params in the same control loop tuned toget
 > `kH: 1.60 -> 1.55` + `kPH: 0.18 -> 0.15` + `betaHeading: 0.3 -> 0.22`
 > Only try after H28 and H32 individually confirmed or near-neutral.
 > Risk: MED.
+
+### H34 — Tradeoff combo: kCT↑ + alphaOffset↓ (P2 — correction + damping)
+> `kCT: 0.60->0.75` + `alphaOffset: -0.10->-0.13`
+> Rationale: kCT↑ = stronger cross-track correction (accuracy↑, smooth↓).
+>   alphaOffset↓ = more steering smoothing (smooth↑). Net: accuracy↑, smooth neutral.
+> Based on: H3 showed kCT alone is noise (-2) — needs complementary smoothing.
+
+### H35 — Tradeoff combo: kH↑ + betaHeading↓ (P2 — heading speed + noise filter)
+> `kH: 1.70->1.82` + `betaHeading: 0.30->0.22`
+> Rationale: kH↑ = faster heading correction (accuracy↑, smooth↓ = oscillation risk).
+>   betaHeading↓ = more heading smoothing (smooth↑, damps oscillation).
+> Based on: H15 showed kH alone caused oscillation. betaHeading↓ may cancel that.
+> Risk: MED — monitor closely for oscillation.
+
+### H36 — Tradeoff combo: steeringScale↓ + kCT↑ (P2 — softer steering + stronger correction)
+> `steeringScale: 0.62->0.57` + `kCT: 0.60->0.72`
+> Rationale: Lower scale = softer steering magnitude (smooth↑, acc↓).
+>   Higher kCT = stronger cross-track correction (acc↑). Net: smooth↑, acc neutral.
+> Based on: H16 showed steeringScale alone is noise. Combined with kCT may unlock both.
+
 ## Completed Experiments
 > See progress.md for the full log with component-level scores.
 
@@ -157,4 +177,5 @@ Strategy: subsystem-level combos — params in the same control loop tuned toget
 ## Plateau Strategy
 OAT exhausted. Using subsystem combos (H18-H21) then code-level changes (H22-H23).
 Key insight: params in the same control loop must be rebalanced together, not one by one.
+
 
