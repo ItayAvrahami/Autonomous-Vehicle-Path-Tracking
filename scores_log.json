@@ -4,13 +4,44 @@
     "timestamp": "2026-04-05",
     "change": null,
     "scores": {
-      "sCurve":     { "total": 2296 },
-      "figureIsh":  { "total": 2290 },
-      "grandPrix":  { "total": 2305 }
+      "sCurve":     { "total": 2296, "accuracy": 842, "progress": 700, "smooth": 354, "bonus": 400 },
+      "figureIsh":  { "total": 2290, "accuracy": 843, "progress": 700, "smooth": 347, "bonus": 400 },
+      "grandPrix":  { "total": 2305, "accuracy": 855, "progress": 700, "smooth": 350, "bonus": 400 }
     },
     "aggregate": 6891,
     "delta": 0,
     "decision": "BASELINE"
   },
-  "experiments": []
+  "best": {
+    "experiment": "H10+H7",
+    "timestamp": "2026-04-05",
+    "changes": ["throttleAlpha: 0.30→0.60", "alphaOffset: 0.085→-0.10"],
+    "scores": {
+      "sCurve":     { "total": 2334, "accuracy": 872, "progress": 700, "smooth": 362, "bonus": 400 },
+      "figureIsh":  { "total": 2300, "accuracy": 839, "progress": 700, "smooth": 361, "bonus": 400 },
+      "grandPrix":  { "total": 2316, "accuracy": 853, "progress": 700, "smooth": 363, "bonus": 400 }
+    },
+    "aggregate": 6950,
+    "delta": 59,
+    "decision": "KEEP"
+  },
+  "experiments": [
+    { "id": "H1", "change": "maxSteerStep: 0.07→0.05", "aggregate": 6729, "delta": -162, "decision": "REJECT" },
+    { "id": "H2", "change": "betaHeading: 0.3→0.4", "aggregate": 6859, "delta": -32, "decision": "REJECT" },
+    { "id": "H3", "change": "kCT: 0.60→0.70", "aggregate": 6889, "delta": -2, "decision": "REJECT (noise)" },
+    { "id": "H4", "change": "throttleAlpha: 0.30→0.45", "aggregate": 6900, "delta": 9, "decision": "KEEP" },
+    { "id": "H5", "change": "lookaheadMax: 4.5→6.0", "aggregate": 6900, "delta": 0, "decision": "NEUTRAL (not binding)" },
+    { "id": "H6", "change": "H4+alphaOffset: 0.085→-0.05", "aggregate": 6931, "delta": 40, "decision": "KEEP" },
+    { "id": "H7", "change": "H4+H6+alphaOffset: →-0.10", "aggregate": 6940, "delta": 49, "decision": "KEEP" },
+    { "id": "H8", "change": "H4+alphaOffset: →-0.15", "aggregate": 6898, "delta": 7, "decision": "REJECT vs H7" },
+    { "id": "H9", "change": "H4+alphaOffset: →-0.12", "aggregate": 6907, "delta": 16, "decision": "REJECT vs H7" },
+    { "id": "H10", "change": "throttleAlpha: 0.45→0.60 + alphaOffset -0.10", "aggregate": 6950, "delta": 59, "decision": "KEEP BEST" },
+    { "id": "H11", "change": "throttleAlpha: 0.60→0.75", "aggregate": 6944, "delta": -6, "decision": "REJECT vs H10" },
+    { "id": "H12", "change": "betaPos: 0.2→0.30", "aggregate": 6902, "delta": -48, "decision": "REJECT" },
+    { "id": "H13", "change": "kTurnSlow: 0.5→0.65", "aggregate": 6907, "delta": -43, "decision": "REJECT" },
+    { "id": "H14", "change": "lookaheadMin: 1.5→1.2", "aggregate": 6950, "delta": 0, "decision": "NEUTRAL (not binding)" },
+    { "id": "H15", "change": "kH: 1.70→1.85", "aggregate": 6892, "delta": -58, "decision": "REJECT" },
+    { "id": "H16", "change": "steeringScale: 0.62→0.55", "aggregate": 6951, "delta": 1, "decision": "REJECT (noise)" },
+    { "id": "H17", "change": "add 2nd EMA post rate-limiter (steerOutAlpha=0.70)", "aggregate": 6033, "decision": "REJECT - collision" }
+  ]
 }
