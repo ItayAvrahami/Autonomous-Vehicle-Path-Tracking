@@ -96,6 +96,55 @@ Strategy: subsystem-level combos — params in the same control loop tuned toget
 > Risk: MED-HIGH — interaction with rate limiter needs care.
 > Expected: Smoothness +10-20, Accuracy +10-20.
 
+
+### H24 — kPH solo OAT (P1 — try alone first before combo)
+> `kPH: 0.25 -> 0.18`
+> Rationale: Less path-heading coupling = less oscillation. Milder than H18 combo.
+> Risk: LOW.
+
+### H25 — vSoft solo OAT (P1)
+> `vSoft: 0.8 -> 0.65`
+> Same as H19 but standalone. Confirm it works alone before combining.
+
+### H26 — kV reduction (P1)
+> `kV: 0.9 -> 0.75`
+> Rationale: Less aggressive speed P gain = smoother throttle = less jerk.
+> Risk: LOW. Expected: Smoothness +5-15.
+
+### H27 — betaSpeed + kV (P2 — speed subsystem)
+> `betaSpeed: 0.10 -> 0.15` + `kV: 0.9 -> 1.05`
+> Rationale: Faster speed estimate + slightly stronger gain = better throttle anticipation.
+> Risk: LOW.
+
+### H28 — kH reduction + kPH reduction (P2 — heading subsystem, softer version of H18)
+> `kH: 1.70 -> 1.60` + `kPH: 0.25 -> 0.18`
+> Rationale: Milder version of H18 — reduce heading aggression without going too far.
+> Risk: LOW-MED.
+
+### H29 — turnRef tuning (P1)
+> `turnRef: 1.1 -> 0.9`
+> Rationale: Lower turnRef = slow-down trigger activates earlier on curves = smoother entry.
+> Risk: LOW. Expected: Accuracy +5-10 on S-Curve tight turns.
+
+### H30 — vMin tuning (P1)
+> `vMin: 0.35 -> 0.25`
+> Rationale: Lower minimum speed = better position control at very tight sections.
+> Risk: LOW.
+
+### H31 — forwardWindow + kLookSpeed (P2 — lookahead subsystem)
+> `forwardWindow: 15 -> 20` + `kLookSpeed: 0.2 -> 0.25`
+> Rationale: Wider search + slightly more speed-adaptive lookahead = better curve anticipation.
+> Risk: LOW-MED.
+
+### H32 — betaHeading reduction (P1 — opposite direction from H2)
+> `betaHeading: 0.3 -> 0.22`
+> Rationale: H2 tried 0.4 (worse). Maybe 0.22 (MORE smoothing) helps reduce jerk.
+> Risk: LOW. Expected: Smoothness +5-10.
+
+### H33 — Full heading subsystem rebalance (P2 — all 3 heading params)
+> `kH: 1.60 -> 1.55` + `kPH: 0.18 -> 0.15` + `betaHeading: 0.3 -> 0.22`
+> Only try after H28 and H32 individually confirmed or near-neutral.
+> Risk: MED.
 ## Completed Experiments
 > See progress.md for the full log with component-level scores.
 
@@ -108,3 +157,4 @@ Strategy: subsystem-level combos — params in the same control loop tuned toget
 ## Plateau Strategy
 OAT exhausted. Using subsystem combos (H18-H21) then code-level changes (H22-H23).
 Key insight: params in the same control loop must be rebalanced together, not one by one.
+
