@@ -35,12 +35,12 @@ forwardWindow: 15, backWindow: 2
 | Component  | Max  | What penalises it | Current est. loss |
 |------------|------|-------------------|-------------------|
 | Accuracy   | 900  | Avg cross-track error — perfect line = max | ~50 pts/track |
-| Progress   | 700  | Path coverage — must cover path fully | ~13 pts/track |
+| Progress   | 700  | Path coverage — must cover path fully | **0 — MAXED** (doing >1 lap on loop tracks) |
 | Smoothness | 400  | Jerk = second derivative of steering | ~40 pts/track |
 | Completion | +400 | Bonus for >97% path coverage (already achieved) | 0 — must not regress |
 
 **Total remaining gap: ~309 pts across 3 tracks**
-Priority order: Accuracy first → Smoothness → Progress (already near max)
+Priority order: Accuracy first → Smoothness → Progress (**MAXED — do not regress**)
 
 ## Active Hypotheses (try in order, one at a time)
 

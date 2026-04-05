@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "experiment": 0,
+    "timestamp": "2026-04-05",
+    "change": null,
+    "scores": {
+      "sCurve":     { "total": 2296 },
+      "figureIsh":  { "total": 2290 },
+      "grandPrix":  { "total": 2305 }
+    },
+    "aggregate": 6891,
+    "delta": 0,
+    "decision": "BASELINE"
+  },
+  "experiments": []
+}
