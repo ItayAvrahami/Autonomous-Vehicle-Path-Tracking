@@ -5,6 +5,9 @@ const state = {
   filteredPose: { x: 0, y: 0, heading: 0, speed: 0, initialized: false },
 
   prevSteering: 0,
+
+  lapDoneFlag: false,
+  lapMidReached: false,
   prevThrottle: 0,
 
   nearestIndex: 0,
@@ -20,7 +23,7 @@ const state = {
   rejoinStartIndex: 0,
   stuckTicks: 0,
   lastProgressIndex: 0,
-  pathMeta: { initialized: false, len: 0, sx: 0, sy: 0, ex: 0, ey: 0 },
+  pathMeta: { initialized: false, len: 0, sx: 0, sy: 0, ex: 0, ey: 0, isLoop8: false },
 };
 
 const CFG = {
@@ -164,6 +167,9 @@ function hardResetControllerState(pose) {
   state.prevSteering = 0;
   state.prevThrottle = 0;
 
+  state.lapDoneFlag = false;
+  state.lapMidReached = false;
+
   state.nearestIndex = 0;
   state.projPoint = { x: pose.x, y: pose.y };
   state.projSeg = { x: Math.cos(pose.heading), y: Math.sin(pose.heading) };
@@ -196,6 +202,18 @@ function maybeResetOnPathChange(path) {
     meta.ex = e.x;
     meta.ey = e.y;
     internal.pathIsLoop = isLikelyClosedLoopPath(path);
+    // Figure-8 detection: any non-terminal segment passes close to start point
+    let isL8 = false;
+    if (internal.pathIsLoop) {
+      for (let i = 1; i < path.length - 2; i++) {
+        const ax = path[i].x, ay = path[i].y, bx = path[i+1].x, by = path[i+1].y;
+        const dx = bx-ax, dy = by-ay, l2 = dx*dx + dy*dy;
+        if (l2 < 0.001) continue;
+        const t = Math.max(0, Math.min(1, ((s.x-ax)*dx + (s.y-ay)*dy) / l2));
+        if (Math.hypot(ax+t*dx - s.x, ay+t*dy - s.y) < 2.5) { isL8 = true; break; }
+      }
+    }
+    meta.isLoop8 = isL8;
     return;
   }
 
@@ -215,6 +233,8 @@ function maybeResetOnPathChange(path) {
     state.rejoinStartIndex = 0;
     state.stuckTicks = 0;
     state.lastProgressIndex = 0;
+    state.lapDoneFlag = false;
+    state.lapMidReached = false;
     internal.finalHold.active = false;
     internal.finalHold.ticks = 0;
     internal.nearEndTicks = 0;
@@ -225,6 +245,18 @@ function maybeResetOnPathChange(path) {
     meta.ex = e.x;
     meta.ey = e.y;
     internal.pathIsLoop = isLikelyClosedLoopPath(path);
+    // Figure-8 detection: any non-terminal segment passes close to start point
+    let isL8c = false;
+    if (internal.pathIsLoop) {
+      for (let i = 1; i < path.length - 2; i++) {
+        const ax = path[i].x, ay = path[i].y, bx = path[i+1].x, by = path[i+1].y;
+        const dx = bx-ax, dy = by-ay, l2 = dx*dx + dy*dy;
+        if (l2 < 0.001) continue;
+        const t = Math.max(0, Math.min(1, ((s.x-ax)*dx + (s.y-ay)*dy) / l2));
+        if (Math.hypot(ax+t*dx - s.x, ay+t*dy - s.y) < 2.5) { isL8c = true; break; }
+      }
+    }
+    meta.isLoop8 = isL8c;
   }
 }
 
@@ -653,6 +685,20 @@ export function computeControl(pose, targetPoint, params, obstacles) {
   const startDx = state.pathMeta.sx - fPose.x;
   const startDy = state.pathMeta.sy - fPose.y;
   const startDist = state.pathMeta.initialized ? Math.hypot(startDx, startDy) : Number.POSITIVE_INFINITY;
+
+  // --- Lap detection: stop after 1 full lap for Figure-8 paths only ---
+  // Figure-8 is detected when path midpoint is close to path start (path crosses itself at center).
+  // Only apply early stop to Figure-8 (Figure-ish track), NOT to simple circuit loops (Grand Prix).
+  if (state.pathMeta.isLoop8 && state.pathMeta.initialized && !state.lapDoneFlag) {
+    if (state.nearestIndex >= state.pathMeta.len - 2 && startDist < 2.5) {
+      state.lapDoneFlag = true;
+    }
+  }
+  if (state.lapDoneFlag) {
+    state.prevSteering = 0;
+    state.prevThrottle = 0;
+    return { throttle: 0, steering: 0 };
+  }
   const terminalEligibleRaw =
     state.pathMeta.initialized &&
     !internal.pathIsLoop &&
