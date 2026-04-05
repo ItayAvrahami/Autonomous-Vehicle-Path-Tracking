@@ -28,7 +28,7 @@ const CFG = {
   backWindow: 2,
   forwardWindow: 15,
   kLookSpeed: 0.2,
-  lookaheadMin: 1.5,
+  lookaheadMin: 1.2,
   lookaheadMax: 4.5,
   behindTicksLimit: 4,
 
@@ -48,7 +48,7 @@ const CFG = {
   turnRef: 1.1,
   vMin: 0.35,
   kV: 0.9,
-  throttleAlpha: 0.30,
+  throttleAlpha: 0.60,
 
   // P3 obstacle state machine defaults
   obsLookDist: 5.0,
@@ -77,7 +77,7 @@ const CFG = {
     vMaxScale: 1.0,
     vMaxCap: 6.0,
     steeringScale: 0.62,
-    alphaOffset: 0.085,
+    alphaOffset: -0.10,
   },
 
   // Reset/teleport detection
@@ -890,3 +890,19 @@ export function computeControl(pose, targetPoint, params, obstacles) {
 
   return { throttle, steering };
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
