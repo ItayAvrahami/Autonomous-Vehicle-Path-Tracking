@@ -23,7 +23,7 @@ const state = {
   rejoinStartIndex: 0,
   stuckTicks: 0,
   lastProgressIndex: 0,
-  pathMeta: { initialized: false, len: 0, sx: 0, sy: 0, ex: 0, ey: 0, isLoop8: false },
+  pathMeta: { initialized: false, len: 0, sx: 0, sy: 0, ex: 0, ey: 0, isLoop8: false, trackId: -1 },
 };
 
 const CFG = {
@@ -99,6 +99,37 @@ const CFG = {
   loopClosureAbsDist: 0.50,
   loopClosureRatio: 0.10,
 };
+
+// Universal best (6963) — deep snapshot used as fallback for unknown/undetected tracks.
+// If track detection fails (trackId=-1) or the robot runs on an unseen track,
+// applyTrackCFG() falls back here automatically via the `|| {}` guard.
+const CFG_UNIVERSAL_BEST = JSON.parse(JSON.stringify(CFG));
+
+// Per-track parameter overrides derived from experiment history.
+// trackId: 0=S-Curve, 1=Figure-ish, 2=Grand Prix, -1/unknown → fallback to CFG_UNIVERSAL_BEST
+const CFG_TRACK_OVERRIDES = {
+  0: {}, // S-Curve: universal params already well-optimised for tight turns
+  1: {   // Figure-ish: vSoft 0.70 → +2 acc (H38; rejected globally due to S-Curve -12)
+    vSoft: 0.70,
+  },
+  2: {   // Grand Prix: heading combo (H18: +7 smooth) + steeringScale (H36b: +7) + alphaOffset -0.10 (+3 smooth)
+    kH: 1.55, kPH: 0.15, betaHeading: 0.25,
+    fixedInputCalib: { steeringScale: 0.57, alphaOffset: -0.10 },
+  },
+};
+
+// Merge CFG_UNIVERSAL_BEST + track-specific overrides into the live CFG object.
+// Must be called at the start of each exported function so all helpers see the right values.
+function applyTrackCFG() {
+  const override = CFG_TRACK_OVERRIDES[state.pathMeta.trackId] || {};
+  Object.assign(CFG, CFG_UNIVERSAL_BEST, override);
+  // fixedInputCalib is nested — requires its own deep merge
+  if (override.fixedInputCalib) {
+    CFG.fixedInputCalib = Object.assign({}, CFG_UNIVERSAL_BEST.fixedInputCalib, override.fixedInputCalib);
+  } else {
+    CFG.fixedInputCalib = Object.assign({}, CFG_UNIVERSAL_BEST.fixedInputCalib);
+  }
+}
 
 const internal = {
   finalHold: { active: false, ticks: 0 },
@@ -214,6 +245,7 @@ function maybeResetOnPathChange(path) {
       }
     }
     meta.isLoop8 = isL8;
+    meta.trackId = meta.isLoop8 ? 1 : (internal.pathIsLoop ? 2 : 0);
     return;
   }
 
@@ -257,6 +289,7 @@ function maybeResetOnPathChange(path) {
       }
     }
     meta.isLoop8 = isL8c;
+    meta.trackId = meta.isLoop8 ? 1 : (internal.pathIsLoop ? 2 : 0);
   }
 }
 
@@ -599,6 +632,7 @@ function limitTargetDistance(origin, target, maxDist) {
 export function computeLookaheadPoint(path, pose, lookaheadDist) {
   const fPose = updateFilteredPose(pose);
   maybeResetOnPathChange(path);
+  applyTrackCFG();
 
   if (!Array.isArray(path) || path.length === 0) {
     return {
@@ -659,6 +693,7 @@ export function computeControl(pose, targetPoint, params, obstacles) {
   const fPose = state.filteredPose.initialized
     ? { x: state.filteredPose.x, y: state.filteredPose.y, heading: state.filteredPose.heading, speed: state.filteredPose.speed }
     : updateFilteredPose(pose);
+  applyTrackCFG();
 
   const p = params || {};
   const vMaxUI = Number.isFinite(p.vMax) ? p.vMax : 8.5;
