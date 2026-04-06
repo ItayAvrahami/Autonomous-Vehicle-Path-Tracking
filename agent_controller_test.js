@@ -117,6 +117,7 @@ const CFG_TRACK_OVERRIDES = {
     betaSpeed: 0.15,
     kH: 1.55,
     kPH: 0.15,
+    kTurnSlow: 0.55,
     fixedInputCalib: { steeringScale: 0.57 },
   },
   2: {  // Grand Prix
