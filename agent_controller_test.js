@@ -115,7 +115,7 @@ const CFG_TRACK_OVERRIDES = {
     endStopDist: 1.50,
     endArmTicks: 2,
     betaSpeed: 0.15,
-    kH: 1.65,
+    kH: 1.55,
   },
   2: {  // Grand Prix
     kH: 1.45,
