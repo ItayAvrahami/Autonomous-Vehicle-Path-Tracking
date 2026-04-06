@@ -109,14 +109,13 @@ const CFG_UNIVERSAL_BEST = JSON.parse(JSON.stringify(CFG));
 // trackId: 0=S-Curve, 1=Figure-ish, 2=Grand Prix, -1/unknown → fallback to CFG_UNIVERSAL_BEST
 const CFG_TRACK_OVERRIDES = {
   0: {  // S-Curve
-    betaSpeed: 0.08,
     fixedInputCalib: { alphaOffset: -0.10 },
   },
   1: {  // Figure-ish
     vSoft: 0.70,
-    endApproachDist: 4.0,
-    endStopDist: 1.5,
-    endArmTicks: 2,
+    endApproachDist: 2.0,
+    endStopDist: 0.8,
+    endArmTicks: 1,
   },
   2: {  // Grand Prix
     kH: 1.55,
