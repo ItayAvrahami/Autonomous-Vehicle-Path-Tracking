@@ -110,7 +110,7 @@ const CFG_UNIVERSAL_BEST = JSON.parse(JSON.stringify(CFG));
 const CFG_TRACK_OVERRIDES = {
   0: { fixedInputCalib: { alphaOffset: -0.10 } }, // S-Curve
   1: {  // Figure-ish
-    vSoft: 0.70,
+    vSoft: 0.65,
     endApproachDist: 4.00,
     endStopDist: 1.50,
     endArmTicks: 2,
