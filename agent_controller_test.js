@@ -108,9 +108,15 @@ const CFG_UNIVERSAL_BEST = JSON.parse(JSON.stringify(CFG));
 // Per-track parameter overrides derived from experiment history.
 // trackId: 0=S-Curve, 1=Figure-ish, 2=Grand Prix, -1/unknown → fallback to CFG_UNIVERSAL_BEST
 const CFG_TRACK_OVERRIDES = {
-  0: { fixedInputCalib: { alphaOffset: -0.10 } }, // S-Curve
+  0: {  // S-Curve
+    betaSpeed: 0.08,
+    fixedInputCalib: { alphaOffset: -0.10 },
+  },
   1: {  // Figure-ish
     vSoft: 0.70,
+    endApproachDist: 4.0,
+    endStopDist: 1.5,
+    endArmTicks: 2,
   },
   2: {  // Grand Prix
     kH: 1.55,
@@ -713,8 +719,9 @@ export function computeControl(pose, targetPoint, params, obstacles) {
     : alphaUI;
 
   const obs = Array.isArray(obstacles) ? obstacles : [];
-  if (internal.pathIsLoop) {
-    // Loop tracks should never trigger terminal stop behavior.
+  if (internal.pathIsLoop && !state.pathMeta.isLoop8) {
+    // Loop tracks (GP) should never trigger terminal stop behavior.
+    // isLoop8 (Figure-ish) is excluded: it IS an open path that needs to stop at its endpoint.
     internal.finalHold.active = false;
     internal.finalHold.ticks = 0;
     internal.nearEndTicks = 0;
@@ -763,8 +770,13 @@ export function computeControl(pose, targetPoint, params, obstacles) {
   }
   const terminalEligibleRaw =
     state.pathMeta.initialized &&
-    !internal.pathIsLoop &&
-    startDist > CFG.startEndGuardDist;
+    // pathIsLoop=true blocks terminalMode (correct for GP closed circuit).
+    // But Figure-ish (isLoop8) is an open path whose end happens to be near start
+    // → pathIsLoop fires incorrectly → explicitly allow terminalMode for isLoop8.
+    (!internal.pathIsLoop || state.pathMeta.isLoop8) &&
+    (state.pathMeta.isLoop8
+      ? state.nearestIndex >= state.pathMeta.len - 3  // last 3 waypoints only (crossing is ~index 5, end is index 9)
+      : startDist > CFG.startEndGuardDist);
   const nearEndIndex =
     terminalEligibleRaw &&
     // Strict gate: only consider terminal stop when projection reached the final segment.
