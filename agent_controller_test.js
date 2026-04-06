@@ -108,7 +108,10 @@ const CFG_UNIVERSAL_BEST = JSON.parse(JSON.stringify(CFG));
 // Per-track parameter overrides derived from experiment history.
 // trackId: 0=S-Curve, 1=Figure-ish, 2=Grand Prix, -1/unknown → fallback to CFG_UNIVERSAL_BEST
 const CFG_TRACK_OVERRIDES = {
-  0: { fixedInputCalib: { alphaOffset: -0.10 } }, // S-Curve
+  0: {  // S-Curve
+    kV: 0.95,
+    fixedInputCalib: { alphaOffset: -0.10 },
+  },
   1: {  // Figure-ish
     vSoft: 0.65,
     endApproachDist: 4.00,
