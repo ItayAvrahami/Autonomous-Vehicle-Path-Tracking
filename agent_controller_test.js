@@ -128,6 +128,7 @@ const CFG_TRACK_OVERRIDES = {
     kH: 1.45,
     kPH: 0.10,
     betaHeading: 0.25,
+    Ndetect: 2,
     fixedInputCalib: { steeringScale: 0.52, alphaOffset: -0.10, lookaheadScale: 0.95 },
   },
 };
