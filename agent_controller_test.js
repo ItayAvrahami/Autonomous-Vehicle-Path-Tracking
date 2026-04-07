@@ -129,7 +129,7 @@ const CFG_TRACK_OVERRIDES = {
     steeringScale: 0.57,
     kTurnSlow: 0.65,
     Ndetect: 2,
-    bypassMinScale: 0.65,
+    bypassMinScale: 0.50,
     detourPathBlend: 0.25,
     fixedInputCalib: { vMaxCap: 5.00 },
   },
