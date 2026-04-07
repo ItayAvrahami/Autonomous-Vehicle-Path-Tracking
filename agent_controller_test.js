@@ -114,6 +114,8 @@ const CFG_TRACK_OVERRIDES = {
     kH: 1.60,
     kPH: 0.15,
     kTurnSlow: 0.55,
+    throttleAlpha: 0.75,
+    betaHeading: 0.25,
     fixedInputCalib: { alphaOffset: -0.10, vMaxCap: 5.00 },
   },
   1: {  // Figure-ish
