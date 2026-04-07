@@ -130,6 +130,7 @@ const CFG_TRACK_OVERRIDES = {
     kTurnSlow: 0.65,
     Ndetect: 2,
     bypassMinScale: 0.65,
+    fixedInputCalib: { vMaxCap: 5.00 },
   },
   2: {  // Grand Prix
     kH: 1.45,
