@@ -131,7 +131,7 @@ const CFG_TRACK_OVERRIDES = {
     Ndetect: 2,
     bypassMinScale: 0.50,
     detourPathBlend: 0.25,
-    fixedInputCalib: { vMaxCap: 5.00 },
+    fixedInputCalib: { vMaxCap: 5.00, lookaheadScale: 0.95 },
   },
   2: {  // Grand Prix
     kH: 1.45,
