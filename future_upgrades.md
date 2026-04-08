@@ -106,9 +106,66 @@ const steerCmd = CFG.kH * headingError
 
 ---
 
+### 4. Steering Feed-Forward from Path Curvature (PID-FF)
 
+**Problem:** Even with PID, the controller is always reacting — it waits for heading error to build
+before correcting. But we already have all path waypoints! We know *exactly* what curvature
+is coming and what steering angle is geometrically required.
 
-> **Priority: HIGH** — CFG tuning has plateaued. Pure pursuit is near its theoretical limit.
+**Idea:** Compute the path curvature N segments ahead and derive the feed-forward steering angle
+using the bicycle model. Add this directly to the PID output so the robot starts turning
+*before* the error appears. The PID then only needs to handle deviations from the predicted path.
+
+```javascript
+function computePathCurvatureFF(path, nearestIdx, N) {
+  // Look N segments ahead, compute total heading change (= curvature proxy)
+  let totalDelta = 0;
+  let totalDist = 0;
+  for (let i = 0; i < N; i++) {
+    const idx = Math.min(nearestIdx + i, path.length - 2);
+    const dx = path[idx+1].x - path[idx].x;
+    const dy = path[idx+1].y - path[idx].y;
+    const segLen = Math.sqrt(dx*dx + dy*dy);
+    const h0 = Math.atan2(path[idx].y - (path[idx-1]?.y ?? path[idx].y),
+                          path[idx].x - (path[idx-1]?.x ?? path[idx].x));
+    const h1 = Math.atan2(dy, dx);
+    totalDelta += wrapAngle(h1 - h0);
+    totalDist  += segLen;
+  }
+  const kappa = totalDist > 0 ? totalDelta / totalDist : 0; // rad/m
+  // Bicycle model: steer_ff = atan(L * kappa)
+  const L = CFG.wheelbase ?? 1.0;
+  return Math.atan(L * kappa);
+}
+
+// In computeSteering() — add FF on top of PID output:
+const steerFF = computePathCurvatureFF(path, nearestIdx, CFG.ffLookaheadN ?? 5);
+const steerCmd = CFG.kH  * headingError
+               + CFG.kPH * headingErrorRate
+               + CFG.kIH * (state.headingErrorIntegral || 0)
+               + CFG.kFF * steerFF;   // feed-forward term
+```
+
+**Why this is powerful:** FF handles the *predictable* geometry (known track → known steer).
+PID handles only the *unpredictable* part (robot model error, disturbances, bypass rejoin).
+This is a classic 2DOF controller (FF + feedback separation).
+
+**Key advantage over ideas 1–3:** We're not just reducing gain or smoothing — we're giving the
+controller structural knowledge of the track shape it's on.
+
+**New CFG params:** `kFF` (start at 0.0, tune to ~0.3–0.8), `ffLookaheadN` (5–10 segments ahead), `wheelbase` (≈1.0)
+**Expected gain:** +10–20 pts accuracy (earlier turn-in, less overshoot at curves) — largest single gain of the 4 ideas
+**Risk:** MEDIUM — FF gain needs per-track tuning; wrong sign or too large causes overcorrection.
+  Mitigate: gate behind `kFF=0` default, add per-track override in CFG_TRACK_OVERRIDES.
+
+**Recommended implementation order:** Add after integral term (idea 3). Together they form a full
+PID-FF controller: `steer = kH*err + kPH*d(err) + kIH*integral + kFF*path_curvature_ff`
+
+---
+
+## 🚀 NEXT BIG IDEA: Simplified MPC (Model Predictive Control)
+
+> **Priority: HIGH**— CFG tuning has plateaued. Pure pursuit is near its theoretical limit.
 > MPC is the most promising architectural upgrade to push toward 7100+.
 
 ### Why MPC? — The Fundamental Problem with Pure Pursuit
