@@ -10,7 +10,37 @@
 
 > **Priority: MEDIUM** — These are architectural improvements that don't require the full MPC rewrite.
 > Each can be implemented in ~30–80 lines of JS and tested independently.
-> Recommended order: 1 → 2 → 3.
+> Recommended order: 1 → 2 → 3 → 4.
+
+### Summary: The Full Upgraded Steering Formula
+
+Current (pure pursuit PD):
+```
+steer = kH · headingError + kPH · d(headingError)/dt
+```
+
+After all 4 upgrades (2DOF PID-FF):
+```
+steer = kH  · headingError          ← P: current feedback
+      + kPH · d(headingError)/dt    ← D: rate of change
+      + kIH · ∫headingError dt      ← I: steady-state correction  (idea 3)
+      + kFF · path_curvature_ff     ← FF: predictive pre-steering  (idea 4)
+```
+Plus supporting improvements:
+- **Adaptive lookahead** scales with upcoming curvature (idea 1)
+- **Speed feed-forward** brakes before curves (idea 2)
+
+| # | Idea | Type | Expected gain | Effort |
+|---|------|------|--------------|--------|
+| 1 | Curvature-adaptive lookahead | Smarter gain | +5–15 pts | Low |
+| 2 | Pre-emptive speed scheduling | FF on throttle | +5–10 pts | Medium |
+| 3 | Heading integral (I term) | Feedback fix | +3–8 pts | Low |
+| **4** | **Steering FF from path curvature** | **FF on steering** | **+10–20 pts** | Medium |
+| — | All 4 together | Full PID-FF | **+20–45 pts** | — |
+
+> **Key insight:** We already have the full path waypoints upfront. The controller should *know*
+> the curve is coming — not discover it after the error builds. FF handles the predictable geometry;
+> PID handles only the surprise (bypass rejoin, model mismatch, disturbances).
 
 ---
 
