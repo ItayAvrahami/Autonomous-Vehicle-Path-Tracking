@@ -125,7 +125,7 @@ const CFG_TRACK_OVERRIDES = {
     endArmTicks: 2,
     betaSpeed: 0.10,
     kH: 1.25,
-    kPH: 0.15,
+    kPH: 0.12,
     steeringScale: 0.57,
     kTurnSlow: 0.60,
     Ndetect: 2,
