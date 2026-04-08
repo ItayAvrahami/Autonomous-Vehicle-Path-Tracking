@@ -54,7 +54,7 @@ CURRENT_SCORES = {
 }
 
 # ── Resume control ─────────────────────────────────────────────────────────────
-RESUME_FROM = "FU-AA5"  # Overnight 2.0 complete — all 150 experiments done
+RESUME_FROM = "FW-A1"   # FW batch — forwardWindow/backWindow exploration (7040 baseline)
 
 # ── Final CFG_STATE — Overnight 2.0 (collision-clean) ─────────────────────────
 # 12 KEEPs: A1(+3) A2(+1) A3(+2) B1(+1) D1(+1) D4(+1) G5(+2) P3(+2) Q11(+1) Q19(+3) S2(+1) S4(+2)
@@ -642,6 +642,59 @@ EXPERIMENTS = [
      "track":2,"changes":[("kH",1.43),("kPH",0.04),("fixedInputCalib.steeringScale",0.49),("fixedInputCalib.vMaxCap",5.3),("betaSpeed",0.05),("betaHeading",0.30)]},
     {"id":"FU-AA5","desc":"S-Curve 2p [dPB→0.35+bypassMinScale→0.50] (S-Curve grand finale if T-series wins)",
      "track":0,"changes":[("detourPathBlend",0.35),("bypassMinScale",0.50)]},
+
+    # ═══════════════════════════════════════════════════════════════════════════
+    # ══  FW BATCH — forwardWindow & backWindow (never tried on any track)    ══
+    # ══  Baseline: 7040  (2026-04-08, Overnight 2.0 complete)               ══
+    # ══  Default: forwardWindow=15, backWindow=2 (global, no per-track CFG)  ══
+    # ══  forwardWindow controls: nearest-point search range ahead + advance  ══
+    # ══    detection threshold (line: delta <= forwardWindow + 2)            ══
+    # ═══════════════════════════════════════════════════════════════════════════
+
+    # ── GROUP FW-A: F-ish forwardWindow — bowtie crossover hypothesis ─────────
+    # Smaller window may prevent locking onto wrong arm at crossover.
+    # Larger window may improve post-bypass track rejoin.
+    {"id":"FW-A1","desc":"F-ish forwardWindow 15→10 (smaller: reduce crossover confusion at bowtie intersection)",
+     "track":1,"changes":[("forwardWindow",10)]},
+    {"id":"FW-A2","desc":"F-ish forwardWindow 15→8 (aggressive small: tighter nearest-point search on F-ish)",
+     "track":1,"changes":[("forwardWindow",8)]},
+    {"id":"FW-A3","desc":"F-ish forwardWindow 15→12 (micro step down: between current 15 and safer 10)",
+     "track":1,"changes":[("forwardWindow",12)]},
+    {"id":"FW-A4","desc":"F-ish forwardWindow 15→20 (larger: better post-bypass rejoin, wider search ahead)",
+     "track":1,"changes":[("forwardWindow",20)]},
+    {"id":"FW-A5","desc":"F-ish forwardWindow 15→25 (aggressive large: maximum look-ahead on F-ish)",
+     "track":1,"changes":[("forwardWindow",25)]},
+
+    # ── GROUP FW-B: GP forwardWindow ──────────────────────────────────────────
+    # GP is an oval — no crossover risk. Larger window may improve curve tracking.
+    {"id":"FW-B1","desc":"GP forwardWindow 15→20 (larger: smoother nearest-point on GP curves)",
+     "track":2,"changes":[("forwardWindow",20)]},
+    {"id":"FW-B2","desc":"GP forwardWindow 15→25 (aggressive large: maximum look-ahead on GP oval)",
+     "track":2,"changes":[("forwardWindow",25)]},
+    {"id":"FW-B3","desc":"GP forwardWindow 15→10 (smaller: tighter search on GP — does it help or hurt?)",
+     "track":2,"changes":[("forwardWindow",10)]},
+
+    # ── GROUP FW-C: S-Curve forwardWindow ─────────────────────────────────────
+    # S-Curve obstacle params frozen, but forwardWindow is path tracking — safe to try.
+    {"id":"FW-C1","desc":"S-Curve forwardWindow 15→20 (larger: better path tracking on S-bends)",
+     "track":0,"changes":[("forwardWindow",20)]},
+    {"id":"FW-C2","desc":"S-Curve forwardWindow 15→10 (smaller: tighter tracking on S-Curve segments)",
+     "track":0,"changes":[("forwardWindow",10)]},
+
+    # ── GROUP FW-D: backWindow on F-ish (also never tried per-track) ─────────
+    # backWindow=2 default. Slightly more backward tolerance at crossover.
+    {"id":"FW-D1","desc":"F-ish backWindow 2→3 (one step more backward tolerance at bowtie crossover)",
+     "track":1,"changes":[("backWindow",3)]},
+    {"id":"FW-D2","desc":"F-ish backWindow 2→4 (more backward tolerance: does it help crossover recovery?)",
+     "track":1,"changes":[("backWindow",4)]},
+
+    # ── GROUP FW-E: combos ────────────────────────────────────────────────────
+    {"id":"FW-E1","desc":"F-ish [forwardWindow→10 + backWindow→3] (tighter forward + slightly wider backward)",
+     "track":1,"changes":[("forwardWindow",10),("backWindow",3)]},
+    {"id":"FW-E2","desc":"GP [forwardWindow→20 + backWindow→3] (wider search both directions on GP oval)",
+     "track":2,"changes":[("forwardWindow",20),("backWindow",3)]},
+    {"id":"FW-E3","desc":"F-ish [forwardWindow→8 + backWindow→4] (very tight forward, wider backward — crossover pair)",
+     "track":1,"changes":[("forwardWindow",8),("backWindow",4)]},
 
 ]
 

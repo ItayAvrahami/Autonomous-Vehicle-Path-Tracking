@@ -6,7 +6,107 @@
 
 ---
 
-## 🚀 NEXT BIG IDEA: Simplified MPC (Model Predictive Control)
+## 🟡 MEDIUM EFFORT: Code Upgrades (simpler than MPC)
+
+> **Priority: MEDIUM** — These are architectural improvements that don't require the full MPC rewrite.
+> Each can be implemented in ~30–80 lines of JS and tested independently.
+> Recommended order: 1 → 2 → 3.
+
+---
+
+### 1. Curvature-Adaptive Lookahead
+
+**Problem:** Current `lookaheadScale` is fixed per-track. On tight corners the lookahead is too far,
+causing overshoot. On long straights it could be longer for smoother tracking.
+
+**Idea:** Compute the path curvature N segments ahead in real-time. Scale the lookahead down when
+curvature is high (tight turn approaching), scale it up on straights.
+
+```javascript
+function computeAheadCurvature(path, nearestIdx, N) {
+  // Average absolute heading change over the next N segments
+  let totalKappa = 0;
+  for (let i = 0; i < N; i++) {
+    const idx = Math.min(nearestIdx + i, path.length - 2);
+    const h1 = Math.atan2(path[idx+1].y - path[idx].y, path[idx+1].x - path[idx].x);
+    const h0 = Math.atan2(path[idx].y - path[idx-1]?.y ?? 0, path[idx].x - path[idx-1]?.x ?? 1);
+    totalKappa += Math.abs(wrapAngle(h1 - h0));
+  }
+  return totalKappa / N;
+}
+
+// In computeSteering():
+const kappa = computeAheadCurvature(path, nearestIdx, 5);
+const adaptiveLookahead = CFG.lookaheadDist * (1.0 - CFG.lookaheadCurvGain * kappa);
+```
+
+**New CFG params:** `lookaheadCurvGain` (0.0 = disabled, start at ~0.3, tune via experiments)
+**Expected gain:** +5–15 pts on F-ish (smoothed crossover) and GP (less curve overshoot)
+**Risk:** LOW — falls back to fixed lookahead if gain=0
+
+---
+
+### 2. Pre-emptive Speed Scheduling (Feed-Forward Braking)
+
+**Problem:** `kTurnSlow` reduces speed *reactively* when current heading error is high.
+By then the robot is already in the turn, losing accuracy. The robot should start slowing
+*before* reaching the tight part of the curve.
+
+**Idea:** Look N waypoints ahead. If upcoming curvature exceeds a threshold, start reducing
+the throttle target early (feed-forward reduction on top of current feedback).
+
+```javascript
+function upcomingMaxCurvature(path, nearestIdx, N) {
+  let maxKappa = 0;
+  for (let i = 1; i <= N; i++) {
+    const idx = Math.min(nearestIdx + i, path.length - 2);
+    // ... compute curvature ...
+    maxKappa = Math.max(maxKappa, kappa_i);
+  }
+  return maxKappa;
+}
+
+// In throttle computation:
+const ffBrake = clamp(CFG.ffBrakeGain * upcomingMaxCurvature(path, nearestIdx, 8), 0, CFG.ffBrakeMax);
+throttleTarget = throttleTarget * (1.0 - ffBrake);
+```
+
+**New CFG params:** `ffBrakeGain` (start at 0.5), `ffBrakeMax` (cap at 0.30)
+**Expected gain:** +5–10 pts accuracy (less overshoot at curve entries) + possible smooth improvement
+**Risk:** MEDIUM — need to tune per-track or could cause unnecessary slowing on straights
+
+---
+
+### 3. Heading Integral Term (PD → PID)
+
+**Problem:** The current heading controller is PD (`kH` * headingError + `kPH` * d/dt(headingError)).
+On long sustained curves, there's a small steady-state error that pure P+D can't zero out.
+An integral term would accumulate this offset and correct it.
+
+**Idea:** Add a small integral accumulator on heading error, reset on track change.
+
+```javascript
+// In CFG:
+kIH: 0.0,   // heading integral gain (start at 0, tune carefully)
+kIHMax: 0.2, // anti-windup clamp
+
+// In computeSteering():
+state.headingErrorIntegral = clamp(
+  (state.headingErrorIntegral || 0) + headingError * dt,
+  -CFG.kIHMax, CFG.kIHMax
+);
+const steerCmd = CFG.kH * headingError
+               + CFG.kPH * headingErrorRate
+               + CFG.kIH * state.headingErrorIntegral;
+```
+
+**New CFG params:** `kIH` (0.0 disabled, try 0.01–0.05), `kIHMax` (anti-windup)
+**Expected gain:** +3–8 pts smooth (reduced steady-state oscillation on long curves)
+**Risk:** LOW if kIH is small — integral windup is handled by the clamp
+
+---
+
+
 
 > **Priority: HIGH** — CFG tuning has plateaued. Pure pursuit is near its theoretical limit.
 > MPC is the most promising architectural upgrade to push toward 7100+.
