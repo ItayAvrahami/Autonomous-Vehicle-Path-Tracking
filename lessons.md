@@ -238,3 +238,5 @@ Code-level changes (higher risk, higher reward):
 - `betaSpeed=0.08` on S-Curve dropped acc 872→789 (-83). Global default 0.10 is the sweet spot for S-Curve.
 - `betaSpeed=0.08` was accidentally added to CFG_TRACK_OVERRIDES[0] — always check the override block when S-Curve regresses unexpectedly.
 - Safe to try `betaSpeed` per-track in overnight runner (P4-H42/H43) now that the accidental commit is known.
+
+| 2026-04-08 | **FW Batch** | **7040** | **forwardWindow/backWindow: 0 KEEPs / 15 experiments. CFG tuning 100% exhausted. Pure pursuit at ceiling. Next: code changes (PID-FF / MPC).** |

@@ -2,7 +2,7 @@
 > **READ THIS FIRST at the start of any new session.**
 > This is the single authoritative briefing file. It covers everything: bugs fixed, all experiments,
 > current best CFG, locked params, and what to try next.
-> Last updated: 2026-04-08 after Overnight 2.0 (final run, score = 7040/7200)
+> Last updated: 2026-04-08 after FW batch (165 total experiments, CFG tuning 100% exhausted, score = 7040/7200)
 
 ---
 
@@ -363,10 +363,16 @@ Based on 7040/7200 (160 pts remaining), these directions are **NOT exhaustively 
 - `betaSpeed` → **DO NOT TRY** on S-Curve (see locked params)
 - **Obstacle params: ALL FROZEN** — every bypass attempt causes collision on S-Curve
 
-### Untried Parameter Classes
-- `forwardWindow` — never tried on any track
-- `kV` on F-ish or GP — only tuned on S-Curve
-- Per-GP `betaSpeed` isolation — global 0.10 was never changed per-GP
+### ✅ ALL CFG TUNING EXHAUSTED — 165 experiments total
+
+**forwardWindow/backWindow (FW batch, 2026-04-08):** 15 experiments, 0 KEEPs.
+- `forwardWindow=15` is optimal — changing in either direction gives +0 or COLLISION
+- FW-A1 (→10 on F-ish): COLLISION — confirms 15 is minimum safe on bowtie crossover
+- `kV` on F-ish/GP: tried, all rejected
+- Per-GP `betaSpeed`: tried (U8/U9), rejected
+- All combos W/X/Y/Z/AA: ran in Overnight 2.0, mostly rejected
+
+**Nothing left to try with pure CFG. Next steps are code-level only.**
 
 ---
 
@@ -416,5 +422,7 @@ Collision run: acc + 700(progress) + smooth + 400(bonus) - 600(per hit) = total
 | 2026-04-06 | 7014 | +35 | Overnight run (P4 series, 16 KEEPs) |
 | 2026-04-07 | 7020 | +6 | S-Curve followup (5 KEEPs, manual verified) |
 | 2026-04-08 | **7040** | **+20** | **Overnight 2.0 — collision-clean (12 KEEPs, 150 exp)** |
+| 2026-04-08 | **7040** | **+0** | **FW batch — forwardWindow/backWindow (15 exp, 0 KEEPs). CFG ceiling confirmed.** |
 
 **Total gain: +149 pts across all sessions (6891 → 7040)**
+**CFG tuning: 100% exhausted. 165 total experiments. Next: code-level upgrades.**
