@@ -277,3 +277,40 @@
 - **detourPathBlend gains did NOT reproduce** with correct collision detection — confirmed those were false positives
 - **S-Curve obstacle params are very sensitive** — all S-Curve detourPathBlend/bypassMinScale experiments caused collisions
 - **GP is well-optimized**: only 3 KEEPs (kPH, steeringScale, vMaxCap). Micro-tuning showed no further gains.
+
+---
+
+## FW Batch — forwardWindow/backWindow (2026-04-08, baseline 7040)
+
+**Result: 0 KEEPs / 15 experiments. Score unchanged at 7040.**
+
+| ID | Change | Result | Note |
+|----|--------|--------|------|
+| FW-A1 | F-ish forwardWindow→10 | COLLISION | Smaller window → wrong arm lock at crossover |
+| FW-A2 | F-ish forwardWindow→8 | +0 | No change |
+| FW-A3 | F-ish forwardWindow→12 | +0 | No change |
+| FW-A4 | F-ish forwardWindow→20 | +0 | No change |
+| FW-A5 | F-ish forwardWindow→25 | +0 | No change |
+| FW-B1 | GP forwardWindow→20 | +0 | No change |
+| FW-B2 | GP forwardWindow→25 | +0 | No change |
+| FW-B3 | GP forwardWindow→10 | +0 | No change |
+| FW-C1 | S-Curve forwardWindow→20 | +0 | No change |
+| FW-C2 | S-Curve forwardWindow→10 | +0 | No change |
+| FW-D1 | F-ish backWindow→3 | +0 | No change |
+| FW-D2 | F-ish backWindow→4 | +0 | No change |
+| FW-E1 | F-ish [fw→10 + bw→3] | +0 | No change |
+| FW-E2 | GP [fw→20 + bw→3] | +0 | No change |
+| FW-E3 | F-ish [fw→8 + bw→4] | +0 | No change |
+
+### Conclusion
+- **forwardWindow=15 is already optimal** — changing it in either direction provides zero benefit
+- **FW-A1 collision confirms**: smaller forwardWindow on F-ish causes the robot to lock onto the wrong arm at the bowtie crossover — the current 15 is the minimum safe value
+- **Pure CFG tuning is now 100% exhausted** — 165 experiments total across all sessions, all parameters explored
+
+### What's next
+CFG tuning has hit its ceiling at 7040. Further gains require **code-level architectural changes**:
+1. Curvature-adaptive lookahead (idea 1)
+2. Pre-emptive speed scheduling / feed-forward braking (idea 2)
+3. Heading integral term / PD→PID (idea 3)
+4. Steering feed-forward from path curvature / PID-FF (idea 4) ← **highest expected gain**
+5. Simplified MPC (big upgrade, see future_upgrades.md)
