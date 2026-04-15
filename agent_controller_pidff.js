@@ -147,6 +147,7 @@ const CFG_TRACK_OVERRIDES = {
     bypassMinScale: 0.65,
     detourPathBlend: 0.15,
     kCT: 0.50,
+    kIH: 0.05,
     kFF: 0.25,
     fixedInputCalib: { vMaxCap: 6.00 },
   },
