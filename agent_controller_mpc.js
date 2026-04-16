@@ -151,7 +151,7 @@ const CFG_TRACK_OVERRIDES = {
     detourPathBlend: 0.15,
     kCT: 0.50,
     useMPC: true,
-    mpcTurnRate: 0.30,
+    mpcTurnRate: 0.45,
     fixedInputCalib: { vMaxCap: 6.00 },
   },
   2: {  // Grand Prix
