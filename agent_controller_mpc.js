@@ -136,6 +136,7 @@ const CFG_TRACK_OVERRIDES = {
     mpcTurnRate: 0.80,
     W_CTE: 0.50,
     W_HEAD: 1.20,
+    W_SMOOTH: 0.10,
     fixedInputCalib: { alphaOffset: -0.10, vMaxCap: 5.00 },
   },
   1: {  // Figure-ish
