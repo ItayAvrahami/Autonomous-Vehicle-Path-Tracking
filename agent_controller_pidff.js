@@ -139,6 +139,7 @@ const CFG_TRACK_OVERRIDES = {
     endStopDist: 1.50,
     endArmTicks: 2,
     betaSpeed: 0.10,
+    betaHeading: 0.35,
     kH: 1.25,
     kPH: 0.06,
     steeringScale: 0.57,
@@ -153,8 +154,9 @@ const CFG_TRACK_OVERRIDES = {
   2: {  // Grand Prix
     kH: 1.45,
     kPH: 0.05,
-    betaHeading: 0.25,
+    betaHeading: 0.30,
     Ndetect: 2,
+    kV: 1.00,
     fixedInputCalib: { steeringScale: 0.50, alphaOffset: -0.10, lookaheadScale: 0.95, vMaxCap: 5.50 },
   },
 };
