@@ -170,6 +170,7 @@ const CFG_TRACK_OVERRIDES = {
     W_CTE: 2.00,
     W_HEAD: 0.80,
     mpcHorizon: 6,
+    W_SMOOTH: 1.20,
     fixedInputCalib: { steeringScale: 0.50, alphaOffset: -0.10, lookaheadScale: 0.95, vMaxCap: 5.50 },
   },
 };
