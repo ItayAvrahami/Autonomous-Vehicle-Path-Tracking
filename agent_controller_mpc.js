@@ -135,9 +135,7 @@ const CFG_TRACK_OVERRIDES = {
     useMPC: true,
     mpcTurnRate: 0.80,
     W_CTE: 0.50,
-    W_HEAD: 1.20,
-    W_SMOOTH: 0.10,
-    mpcHorizon: 6,
+    W_HEAD: 0.60,
     fixedInputCalib: { alphaOffset: -0.10, vMaxCap: 5.00 },
   },
   1: {  // Figure-ish
@@ -157,7 +155,6 @@ const CFG_TRACK_OVERRIDES = {
     useMPC: true,
     mpcTurnRate: 0.45,
     W_HEAD: 0.80,
-    mpcHorizon: 8,
     fixedInputCalib: { vMaxCap: 6.00 },
   },
   2: {  // Grand Prix
@@ -167,9 +164,7 @@ const CFG_TRACK_OVERRIDES = {
     Ndetect: 2,
     useMPC: true,
     mpcTurnRate: 0.55,
-    W_CTE: 2.00,
-    W_HEAD: 0.80,
-    mpcHorizon: 6,
+    W_CTE: 0.50,
     fixedInputCalib: { steeringScale: 0.50, alphaOffset: -0.10, lookaheadScale: 0.95, vMaxCap: 5.50 },
   },
 };
