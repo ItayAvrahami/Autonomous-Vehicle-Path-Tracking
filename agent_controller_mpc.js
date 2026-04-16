@@ -167,8 +167,9 @@ const CFG_TRACK_OVERRIDES = {
     Ndetect: 2,
     useMPC: true,
     mpcTurnRate: 0.55,
-    W_CTE: 0.50,
-    W_HEAD: 1.20,
+    W_CTE: 2.00,
+    W_HEAD: 0.80,
+    mpcHorizon: 6,
     fixedInputCalib: { steeringScale: 0.50, alphaOffset: -0.10, lookaheadScale: 0.95, vMaxCap: 5.50 },
   },
 };
