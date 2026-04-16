@@ -127,7 +127,7 @@ const CFG_TRACK_OVERRIDES = {
     kV: 1.00,
     maxSteerStep: 0.05,
     kH: 1.60,
-    kPH: 0.15,
+    kPH: 0.10,
     kTurnSlow: 0.55,
     throttleAlpha: 0.75,
     betaHeading: 0.30,
