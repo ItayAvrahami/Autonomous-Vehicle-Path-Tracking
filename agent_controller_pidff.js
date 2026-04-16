@@ -131,7 +131,7 @@ const CFG_TRACK_OVERRIDES = {
     kTurnSlow: 0.55,
     throttleAlpha: 0.75,
     betaHeading: 0.25,
-    fixedInputCalib: { alphaOffset: -0.10, vMaxCap: 5.00 },
+    fixedInputCalib: { alphaOffset: -0.10, vMaxCap: 5.00, lookaheadScale: 0.90 },
   },
   1: {  // Figure-ish
     vSoft: 0.65,
@@ -148,7 +148,7 @@ const CFG_TRACK_OVERRIDES = {
     detourPathBlend: 0.15,
     kCT: 0.50,
     throttleAlpha: 0.70,
-    fixedInputCalib: { vMaxCap: 6.00, steeringScale: 0.60 },
+    fixedInputCalib: { vMaxCap: 6.00 },
   },
   2: {  // Grand Prix
     kH: 1.45,
