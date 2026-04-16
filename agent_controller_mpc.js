@@ -157,6 +157,7 @@ const CFG_TRACK_OVERRIDES = {
     useMPC: true,
     mpcTurnRate: 0.45,
     W_HEAD: 0.80,
+    mpcHorizon: 8,
     fixedInputCalib: { vMaxCap: 6.00 },
   },
   2: {  // Grand Prix
