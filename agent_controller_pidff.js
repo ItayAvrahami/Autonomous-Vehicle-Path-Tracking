@@ -126,7 +126,7 @@ const CFG_TRACK_OVERRIDES = {
   0: {  // S-Curve
     kV: 1.00,
     maxSteerStep: 0.06,
-    kH: 1.55,
+    kH: 1.50,
     kPH: 0.15,
     kTurnSlow: 0.55,
     throttleAlpha: 0.75,
@@ -148,7 +148,7 @@ const CFG_TRACK_OVERRIDES = {
     detourPathBlend: 0.15,
     kCT: 0.50,
     throttleAlpha: 0.70,
-    fixedInputCalib: { vMaxCap: 6.00 },
+    fixedInputCalib: { vMaxCap: 6.00, steeringScale: 0.60 },
   },
   2: {  // Grand Prix
     kH: 1.45,
