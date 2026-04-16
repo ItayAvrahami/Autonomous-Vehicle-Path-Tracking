@@ -126,11 +126,11 @@ const CFG_TRACK_OVERRIDES = {
   0: {  // S-Curve
     kV: 1.00,
     maxSteerStep: 0.06,
-    kH: 1.50,
+    kH: 1.60,
     kPH: 0.15,
     kTurnSlow: 0.55,
     throttleAlpha: 0.75,
-    betaHeading: 0.25,
+    betaHeading: 0.30,
     fixedInputCalib: { alphaOffset: -0.10, vMaxCap: 5.00, lookaheadScale: 0.80 },
   },
   1: {  // Figure-ish
