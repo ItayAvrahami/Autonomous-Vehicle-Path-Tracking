@@ -131,6 +131,7 @@ const CFG_TRACK_OVERRIDES = {
     kTurnSlow: 0.55,
     throttleAlpha: 0.75,
     betaHeading: 0.30,
+    kIH: 0.02,
     fixedInputCalib: { alphaOffset: -0.10, vMaxCap: 5.00, lookaheadScale: 0.80 },
   },
   1: {  // Figure-ish
@@ -155,8 +156,8 @@ const CFG_TRACK_OVERRIDES = {
     kH: 1.45,
     kPH: 0.05,
     betaHeading: 0.30,
-    Ndetect: 2,
     kV: 1.00,
+    Ndetect: 2,
     fixedInputCalib: { steeringScale: 0.50, alphaOffset: -0.10, lookaheadScale: 0.95, vMaxCap: 5.50 },
   },
 };
