@@ -125,7 +125,7 @@ const CFG_UNIVERSAL_BEST = JSON.parse(JSON.stringify(CFG));
 const CFG_TRACK_OVERRIDES = {
   0: {  // S-Curve
     kV: 1.00,
-    maxSteerStep: 0.06,
+    maxSteerStep: 0.05,
     kH: 1.60,
     kPH: 0.15,
     kTurnSlow: 0.55,
