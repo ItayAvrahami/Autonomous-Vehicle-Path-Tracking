@@ -125,7 +125,7 @@ const CFG_UNIVERSAL_BEST = JSON.parse(JSON.stringify(CFG));
 const CFG_TRACK_OVERRIDES = {
   0: {  // S-Curve
     kV: 1.00,
-    maxSteerStep: 0.05,
+    maxSteerStep: 0.06,
     kH: 1.55,
     kPH: 0.15,
     kTurnSlow: 0.55,
@@ -148,14 +148,13 @@ const CFG_TRACK_OVERRIDES = {
     detourPathBlend: 0.15,
     kCT: 0.50,
     throttleAlpha: 0.70,
-    fixedInputCalib: { vMaxCap: 6.00 },
+    fixedInputCalib: { vMaxCap: 6.00, steeringScale: 0.60 },
   },
   2: {  // Grand Prix
     kH: 1.45,
     kPH: 0.05,
     betaHeading: 0.25,
     Ndetect: 2,
-    throttleAlpha: 0.70,
     fixedInputCalib: { steeringScale: 0.50, alphaOffset: -0.10, lookaheadScale: 0.95, vMaxCap: 5.50 },
   },
 };
