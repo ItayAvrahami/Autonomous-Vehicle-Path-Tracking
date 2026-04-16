@@ -148,7 +148,7 @@ const CFG_TRACK_OVERRIDES = {
     detourPathBlend: 0.15,
     kCT: 0.50,
     throttleAlpha: 0.70,
-    fixedInputCalib: { vMaxCap: 6.00, steeringScale: 0.60 },
+    fixedInputCalib: { vMaxCap: 6.00, steeringScale: 0.60, lookaheadScale: 1.05 },
   },
   2: {  // Grand Prix
     kH: 1.45,
