@@ -135,6 +135,7 @@ const CFG_TRACK_OVERRIDES = {
     useMPC: true,
     mpcTurnRate: 0.80,
     W_CTE: 0.50,
+    W_HEAD: 0.60,
     fixedInputCalib: { alphaOffset: -0.10, vMaxCap: 5.00 },
   },
   1: {  // Figure-ish
@@ -153,6 +154,7 @@ const CFG_TRACK_OVERRIDES = {
     kCT: 0.50,
     useMPC: true,
     mpcTurnRate: 0.45,
+    W_HEAD: 0.80,
     fixedInputCalib: { vMaxCap: 6.00 },
   },
   2: {  // Grand Prix
