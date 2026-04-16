@@ -148,7 +148,7 @@ const CFG_TRACK_OVERRIDES = {
     detourPathBlend: 0.15,
     kCT: 0.50,
     kIH: 0.03,
-    ffLookaheadDist: 10.00,
+    ffLookaheadDist: 12.00,
     fixedInputCalib: { vMaxCap: 6.00 },
   },
   2: {  // Grand Prix
