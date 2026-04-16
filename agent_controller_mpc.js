@@ -133,7 +133,7 @@ const CFG_TRACK_OVERRIDES = {
     throttleAlpha: 0.75,
     betaHeading: 0.25,
     useMPC: true,
-    mpcTurnRate: 0.75,
+    mpcTurnRate: 0.80,
     fixedInputCalib: { alphaOffset: -0.10, vMaxCap: 5.00 },
   },
   1: {  // Figure-ish
@@ -160,7 +160,7 @@ const CFG_TRACK_OVERRIDES = {
     betaHeading: 0.25,
     Ndetect: 2,
     useMPC: true,
-    mpcTurnRate: 0.40,
+    mpcTurnRate: 0.45,
     fixedInputCalib: { steeringScale: 0.50, alphaOffset: -0.10, lookaheadScale: 0.95, vMaxCap: 5.50 },
   },
 };
