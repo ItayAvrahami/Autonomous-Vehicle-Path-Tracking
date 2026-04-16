@@ -147,7 +147,6 @@ const CFG_TRACK_OVERRIDES = {
     bypassMinScale: 0.65,
     detourPathBlend: 0.15,
     kCT: 0.50,
-    kIH: 0.03,
     fixedInputCalib: { vMaxCap: 6.00 },
   },
   2: {  // Grand Prix
@@ -155,6 +154,8 @@ const CFG_TRACK_OVERRIDES = {
     kPH: 0.05,
     betaHeading: 0.25,
     Ndetect: 2,
+    kIH: 0.05,
+    kFF: 0.25,
     fixedInputCalib: { steeringScale: 0.50, alphaOffset: -0.10, lookaheadScale: 0.95, vMaxCap: 5.50 },
   },
 };
