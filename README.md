@@ -1,6 +1,6 @@
-# Ottopia Robot Path Tracker
+# Autonomous Vehicle Path Tracking Controller with Agentic AI Tuning Loop
 
-> I wrote a robot controller that scores **7060 / 7200 (98.1%)** on a competitive browser-based benchmark — through 369 automated experiments, 3 controller architectures, and one overnight AI-powered parameter search.
+> A full engineering project: design, iterate, and optimize a real-time path-tracking controller through classical control theory, deliberate architecture decisions, and an agentic AI loop that ran **369 automated experiments** overnight — reaching **7060 / 7200 (98.1%)** on a competitive scored benchmark.
 
 ---
 

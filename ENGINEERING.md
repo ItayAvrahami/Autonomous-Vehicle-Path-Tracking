@@ -1,6 +1,6 @@
-# 🤖 Ottopia Robot Path Tracker
+# 🚗 Autonomous Vehicle Path Tracking Controller with Agentic AI Tuning Loop
 
-> **A browser-based path-tracking challenge solved through iterative control theory, engineering judgment, and AI-powered automated experimentation.**
+> **Engineering Deep Dive** — full story of problem, design decisions, controller evolution, agentic experimentation loop, and results.
 
 ![Score](https://img.shields.io/badge/Final%20Score-7060%20%2F%207200-brightgreen)
 ![Accuracy](https://img.shields.io/badge/Score%20Rate-98.1%25-blue)
