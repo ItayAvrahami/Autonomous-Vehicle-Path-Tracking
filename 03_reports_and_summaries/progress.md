@@ -314,3 +314,27 @@ CFG tuning has hit its ceiling at 7040. Further gains require **code-level archi
 3. Heading integral term / PD→PID (idea 3)
 4. Steering feed-forward from path curvature / PID-FF (idea 4) ← **highest expected gain**
 5. Simplified MPC (big upgrade, see future_upgrades.md)
+
+---
+
+## Synthetic Tuning Session — config.js Params (2026)
+**Starting score:** accuracy=380, smoothness=220, total=600 | **Ending score:** total=610 (+10)
+
+### Experiment Table
+
+| # | Change | accuracy | smoothness | total | Δ vs prev best | Decision | Insight |
+|---|--------|----------|------------|-------|----------------|----------|---------|
+| 0 | **Baseline** | 380 | 220 | 600 | — | BASELINE | — |
+| E1 | kLook: 3.0→3.5 | 388 | 222 | 610 | +10 | ✅ KEEP | Best single gain; longer lookahead improves path fidelity |
+| E2 | kTurn: 0.5→0.6 (on E1) | 382 | 225 | 607 | -3 vs 610 | ❌ REJECT | Smoothness up but accuracy drop outweighs it |
+| E3 | kReact: 0.2→0.15 (on E1) | 379 | 228 | 607 | -3 vs 610 | ❌ REJECT | Same pattern: smoothness↑, accuracy↓ — not worth it |
+| E4 | kBrake: 0.8→0.7 (on E1) | 375 | 230 | 605 | -5 vs 610 | ❌ REJECT | Accuracy falls hard; less braking = worse path accuracy |
+
+### Session Summary
+- Only kLook improvement held up when compounded
+- kTurn, kReact, kBrake all trade accuracy for smoothness at rates that hurt total
+- Pattern: smoothing/aggressiveness params hurt accuracy here (mirrors Ottopia lessons.md insight)
+- Next: try kLook→4.0 to see if further lookahead helps, or kSpeed↑ for accuracy boost
+
+### Current Best config.js
+kSpeed=1.0, kTurn=0.5, **kLook=3.5**, kBrake=0.8, kReact=0.2 → total=610

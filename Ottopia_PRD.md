@@ -1,14 +1,20 @@
 # Ottopia Robot Path Tracker PRD
 
 ## 1. Objective
-Build a robust JavaScript path-following controller that achieves top score on official tracks by maximizing:
-- Accuracy (low cross-track error)
-- Progress (path coverage)
-- Smoothness (low steering jerk)
-- Completion bonus (>97%)
+Build a JavaScript path-following controller that achieves **maximum possible score** on all official tracks:
+- **Target: 2400/2400 per track → 7200/7200 total**
+- Current baseline: 6891/7200 (S-rank, 95.7%) — gap of 309 pts remaining
 
-Hard constraint:
-- Zero obstacle collisions (each hit = -600)
+Score maximization priorities (in order of remaining gap):
+- Accuracy (900 pts max) — minimize cross-track error on all curves
+- Smoothness (400 pts max) — minimize steering jerk especially on S-curve
+- Progress (700 pts max) — nearly maxed, preserve it
+- Completion bonus (400 pts) — already achieved on all tracks, must not regress
+
+Hard constraints (non-negotiable):
+- Zero obstacle collisions (each hit = -600, makes S rank impossible)
+- No divergence (>15m from path = x0.4 multiplier)
+- All 3 tracks must improve or hold — no single-track optimization
 
 ## 2. Scope
 In scope:
@@ -38,11 +44,22 @@ Conventions:
 - Commands clamped to `[-1, 1]`
 
 ## 4. Scoring Model
-Path Mode max = 2000 (+ completion bonus shown in UI total model)
-- Accuracy: 900
-- Progress: 700
-- Smoothness: 400
-- Completion: +400
+Path Mode max = **2400 total** (2000 base + 400 completion bonus)
+
+| Component  | Max  | What it measures | How to maximize |
+|------------|------|-----------------|-----------------|
+| Accuracy   | 900  | Penalises **avg cross-track error** — perfect line = max | Minimize lateral deviation from path at all times |
+| Progress   | 700  | How much of the path was covered | Cover >97%, don't get stuck or stall |
+| Smoothness | 400  | Penalises **jerk** (second derivative of steering) | Avoid abrupt steering changes; slew-limit and low-pass filter |
+| Completion | +400 | Bonus for covering **>97% of the path** | Ensure full path traversal on all tracks |
+
+**Target: 2400/2400 per track = 7200 total**
+**Current baseline: 6891/7200 — gap of 309 pts**
+
+Estimated gap breakdown (at current S-rank level):
+- Accuracy loss: ~155 pts total (corner-cutting, cross-track on curves)
+- Smoothness loss: ~154 pts total (steering jerk on tight turns)
+- Progress loss: **0 — MAXED** (doing >1 lap on loop tracks, already at 700/700)
 
 Grade thresholds:
 - S >= 1800, A >= 1500, B >= 1100, C >= 700, D >= 400

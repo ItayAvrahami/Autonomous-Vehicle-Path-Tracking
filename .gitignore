@@ -1,0 +1,27 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+node_modules/
+playwright-report/
+test-results/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+desktop.ini
+Thumbs.db
+*.log
+*.zip
+~$*.xlsx
+
+# Tool artifacts
+.playwright-mcp/
+
+# Scratch / backup folders
+_remove/
+02_presentations/
+07_tests_and_experiments/

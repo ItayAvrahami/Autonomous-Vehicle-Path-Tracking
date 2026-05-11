@@ -1,7 +1,5 @@
-﻿// agent_controller_pidff.js
-// PID + Feedforward controller for Ottopia path tracking challenge.
-// Adds integral term (kIH) and curvature-based feedforward (kFF) to baseline PD.
-// All new features default to OFF (kIH=0, kFF=0) → should score ~7040 (baseline).
+﻿// itay avrahami — PID+FF  controller with dynamic obstacle avoidance and adaptive detouring 
+
 
 const state = {
   filteredPose: { x: 0, y: 0, heading: 0, speed: 0, initialized: false },

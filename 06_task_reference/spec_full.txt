@@ -1,0 +1,828 @@
+# Ottopia Controller Code Upgrades — Technical Specification
+
+> **Document Version:** 2.0  
+> **Date:** 2026-04-15  
+> **Author:** AI-Assisted Optimization Team  
+> **Status:** READY FOR PARALLEL IMPLEMENTATION
+
+---
+
+## 1. Executive Summary
+
+### 1.1 Objective
+Test **3 parallel control architectures** in one aggressive session (2-3 hours implementation + automated testing overnight) to close the **160-point gap** and achieve maximum score of **7200/7200**.
+
+### 1.2 Current State
+- **Score:** 7040/7200 (97.8%) — Baseline Architecture (PD Control)
+- **Gap Breakdown:** 84 pts accuracy + 76 pts smoothness
+- **CFG Status:** 100% exhausted (165 experiments, all per-track parameters optimized)
+- **Control Architecture:** Pure Pursuit with PD feedback
+- **Bottleneck:** Reactive control cannot anticipate path geometry
+- **Timeline:** RAPID - Complete in one session (couple of hours)
+- **Data Leverage:** Reuse insights from 165 experiments + lessons.md to avoid past failures
+
+### 1.3 Proposed Solution — 3 Parallel Architectures
+Test 3 completely separate implementations, pick the winner:
+
+**Architecture 1: PD Control (Baseline)** ✅ DONE
+- File: `agent_controller_test.js` (current implementation)
+- Score: 7040/7200
+- Status: No changes needed — this is the comparison baseline
+
+**Architecture 2: PID+FF Control** 🆕
+- File: `agent_controller_pidff.js` (new implementation)
+- Upgrades: Integral term + Feedforward steering + Adaptive lookahead + Speed scheduling
+- Expected ceiling: 7100-7150 (+60-110 pts)
+- Experiments needed: 50-100 (leverage existing per-track insights)
+
+**Architecture 3: Simplified MPC** 🆕
+- File: `agent_controller_mpc.js` (new implementation)
+- Upgrades: Sampling-based Model Predictive Control (path mode only, PD fallback for detours)
+- Expected ceiling: 7150-7200 (+110-160 pts)
+- Experiments needed: 50-100 (leverage existing obstacle/throttle params)
+
+**Architecture 4: MPC+PIDFF Hybrid** 🆕🌟
+- File: `agent_controller_hybrid.js` (new implementation)
+- Upgrades: MPC samples around PID+FF suggestion (synergistic combination)
+- Expected ceiling: 7150-7200 (highest theoretical ceiling)
+- Experiments needed: 50-100 (combine learnings from Arch 2+3)
+
+**Strategy:** Implement all 3 (or 4) in parallel, test independently, pick the winner based on final scores.
+
+### 1.4 Success Criteria
+- ✅ Zero regressions on baseline (7040 hard floor for all architectures)
+- ✅ Zero collisions maintained across all experiments
+- ✅ Progress (700) and Bonus (400) stay maxed on all tracks
+- 🎯 **PRIMARY GOAL: 7200/7200 (perfect score on ANY architecture)**
+- 🎯 Fallback: ≥7150 (+110 pts on best architecture)
+
+---
+
+## 2. Execution Plan — Phased Parallel Strategy
+
+### 2.1 Phase 1: Parallel Implementation (2-3 hours)
+
+**Approach:** Use 3 parallel task agents to implement each architecture simultaneously.
+
+**Deliverables:**
+- `agent_controller_pidff.js` — PID+FF architecture
+- `agent_controller_mpc.js` — MPC architecture  
+- `agent_controller_hybrid.js` — Hybrid architecture
+
+**Implementation Requirements:**
+- ✅ Preserve API contract (`computeLookaheadPoint`, `computeControl` exports)
+- ✅ Copy baseline code structure (CFG, state, per-track system)
+- ✅ Add new CFG parameters with safe defaults (all features OFF by default)
+- ✅ Reuse ALL existing parameters (obstacle detection, lookahead, throttle, etc.)
+- ✅ Implement new control logic in `computeSteering()` section
+- ✅ Add comments explaining new code sections
+
+**Parallel Execution:**
+```
+Agent 1: Implement PID+FF     (Est: 45-60 min)
+Agent 2: Implement MPC        (Est: 60-90 min)
+Agent 3: Implement Hybrid     (Est: 60-90 min)
+```
+
+**Manager:** Monitor all agents, unblock questions, merge learnings.
+
+---
+
+### 2.2 Phase 2: Sanity Check & Validation (30 min)
+
+**Purpose:** Verify each implementation with baseline parameters (all new features OFF).
+
+**Test Cases (per architecture):**
+1. **Smoke Test:** Run with default CFG → should score ~7040 (±10 pts variance)
+2. **API Validation:** Verify exports work (`computeLookaheadPoint`, `computeControl`)
+3. **Collision Check:** Ensure collision detection logic still works
+4. **No Crashes:** Run full simulation without JS errors
+
+**Validation Criteria:**
+- ✅ Baseline score ≥ 7030 (within variance)
+- ✅ No JS console errors
+- ✅ Collision detection functional
+- ✅ All 3 tracks complete successfully
+
+**If validation fails:** Debug before proceeding to experiment design.
+
+---
+
+### 2.3 Phase 3: Experiment Design (1-2 hours)
+
+**Purpose:** Design smart, focused experiment batches for each architecture.
+
+**Strategy:** Leverage existing data to avoid past failures:
+1. **Review 165 prior experiments** (from context.md, lessons.md)
+2. **Extract patterns:**
+   - Which parameters are track-specific? (kH, kPH vary per track)
+   - Which parameters are universal? (lookahead, throttle gains)
+   - What were the failure modes? (oscillation, collisions, terminalMode)
+   - What are the sweet spots? (kH ~1.5-2.0, lookaheadFixed ~5-7m)
+3. **Design experiment batches:**
+   - Start with **5 smoke tests** per architecture (quick validation)
+   - Then design **50-100 focused experiments** per architecture
+   - Total: **150-300 experiments** across all architectures
+
+**Experiment Design Principles:**
+- ✅ Lock known-good parameters (from lessons.md)
+- ✅ Reuse per-track insights (from context.md)
+- ✅ Test new parameters first with conservative values
+- ✅ Gradually increase aggressiveness if safe
+- ✅ Always include collision-check validation
+
+**Deliverables:**
+- `experiments_pidff.py` — 5 smoke tests + 50-100 tuning experiments
+- `experiments_mpc.py` — 5 smoke tests + 50-100 tuning experiments
+- `experiments_hybrid.py` — 5 smoke tests + 50-100 tuning experiments
+
+---
+
+### 2.4 Phase 4: Overnight Execution (3-5 hours)
+
+**Purpose:** Run all experiments, auto-commit KEEPs (≥5pt improvement), generate results.
+
+**Approach:** Reuse `rerun_fgp.py` structure (Playwright + headless Chromium).
+
+**Execution Options:**
+
+**Option A: One Sequential Script** (Simplest)
+```bash
+python rerun_all_architectures.py  # Runs ~200-300 experiments sequentially
+```
+- Pro: Single script, simple monitoring
+- Con: Sequential (slower), but still completes overnight
+
+**Option B: Three Parallel Scripts** (Fastest)
+```bash
+python rerun_pidff.py &   # 50-100 experiments
+python rerun_mpc.py &     # 50-100 experiments
+python rerun_hybrid.py &  # 50-100 experiments
+```
+- Pro: Runs in parallel (3x faster)
+- Con: Need to monitor 3 processes, coordinate git commits
+
+**Recommendation:** Use **Option A** (one script) for simplicity. Total time: ~3-5 hours for 200-300 experiments at ~60-90 sec per experiment.
+
+**Monitoring:**
+- Script logs progress to console + JSON file
+- Auto-commits KEEPs to git with commit messages
+- Generates results markdown files for each architecture
+
+---
+
+### 2.5 Phase 5: Analysis & Winner Selection (30 min, next morning)
+
+**Purpose:** Compare final scores, pick the winner, submit best solution.
+
+**Comparison Table:**
+```
+Architecture         | Best Score | Improvement | Collision-Free? | Winner?
+---------------------|------------|-------------|-----------------|--------
+PD (Baseline)        | 7040       | +0          | ✅              | 
+PID+FF               | ????       | +???        | ✅              | 
+MPC                  | ????       | +???        | ✅              | 
+Hybrid               | ????       | +???        | ✅              | 🏆
+```
+
+**Decision Criteria:**
+1. Highest score wins (primary)
+2. If tied (within ±10 pts variance), prefer simpler architecture
+3. If collisions, disqualify (collision-free is non-negotiable)
+4. If score < 7040, reject (no regressions allowed)
+
+**Final Deliverable:**
+- Submit best controller file as final solution
+- Document final score + architecture choice in results
+
+---
+
+## 3. Technical Background
+
+### 3.1 Current Controller Architecture (Baseline PD Control)
+
+**API Contract (LOCKED - Must Preserve):**
+```javascript
+// Exported functions (required by simulator):
+export function computeLookaheadPoint(path, pose, lookaheadDist) {
+  // Returns: { x, y }
+}
+
+export function computeControl(pose, targetPoint, params, obstacles) {
+  // Returns: { throttle, steering }
+  // params: { lookaheadDist, vMax, kSteering, alpha }
+}
+```
+
+**Control Loop (30 Hz):**
+```
+Path → Projection → Lookahead → PD Steering → Rate Limiter → EMA → Robot
+                                      ↓
+                            Cross-Track Feedback
+```
+
+**Steering Formula (Current):**
+```javascript
+steer = kH · headingError + kPH · d(headingError)/dt
+```
+
+**Throttle Formula (Current):**
+```javascript
+vDesired = vMax * (1 - kTurnSlow * |headingError|^2)
+throttle = kV · (vDesired - vCurrent)
+```
+
+**Key Properties:**
+- ✅ Works well on straight paths and gentle curves
+- ✅ Obstacle bypass state machine is robust
+- ✅ Exported API functions match simulator requirements
+- ❌ **Reactive only** — waits for error to develop before correcting
+- ❌ No anticipation of upcoming geometry
+- ❌ Steady-state bias on sustained curves
+
+### 3.2 Why CFG Tuning Hit a Ceiling
+
+The current controller is **structurally limited:**
+- Pure pursuit can only react to current cross-track error
+- PD feedback handles error *rate*, but not accumulated *bias*
+- No use of predictive information (we have full path waypoints!)
+
+**Key Insight:** We know the entire path upfront. The controller should **predict** what steering/speed is needed for upcoming geometry, not discover it reactively.
+
+---
+
+## 4. Architecture Specifications
+
+### 4.1 Architecture 2: PID+FF Control
+
+**File:** `agent_controller_pidff.js`
+
+**Control Philosophy:** Enhance reactive PD control with:
+1. **Integral term** — eliminate steady-state bias on curves
+2. **Feedforward term** — anticipate steering from path curvature
+3. **Adaptive lookahead** — adjust preview distance based on upcoming geometry
+4. **Pre-emptive speed scheduling** — slow before tight curves
+
+**Key Insight:** Combining reactive feedback (PID) with predictive feedforward (curvature-based) can achieve smoother tracking without full MPC complexity.
+
+#### New CFG Parameters
+
+```javascript
+// === PID+FF ARCHITECTURE ===
+CFG.architecture = "pidff";  // Architecture identifier
+
+// Integral term (steady-state error correction):
+CFG.kIH = 0.0;        // Integral gain (tune per-track: 0.01-0.10)
+CFG.kIHMax = 0.15;    // Anti-windup clamp
+
+// Feedforward steering (curvature prediction):
+CFG.kFF = 0.0;        // Feedforward gain (tune per-track: 0.2-0.8)
+CFG.ffLookaheadDist = 8.0;   // Distance ahead to sample curvature
+CFG.ffBrakeGain = 0.3;       // Speed reduction on high-curvature FF
+
+// Adaptive lookahead:
+CFG.lookaheadCurvGain = 0.5; // How much to reduce lookahead in curves
+
+// Existing parameters (REUSE from baseline):
+// - kH, kPH (will need retuning — expect lower values with I+FF)
+// - All obstacle detection params (kObstDistMin, etc.)
+// - All throttle params (kV, kTurnSlow, etc.)
+// - All EMA/rate-limiter params
+```
+
+#### Steering Formula (Updated)
+
+```javascript
+// 1. Compute curvature feedforward:
+const ffPoint = getPointAhead(path, pose, CFG.ffLookaheadDist);
+const curvature = estimateCurvature(pose, ffPoint, path);
+const steerFF = CFG.kFF * curvature;
+
+// 2. Compute PID feedback:
+const headingError = wrapAngle(targetHeading - pose.heading);
+const headingErrorRate = (headingError - state.lastHeadingError) / dt;
+
+// Integral with anti-windup:
+if (state.mode === "path") {
+  state.headingErrorIntegral += headingError * dt;
+  state.headingErrorIntegral = clamp(state.headingErrorIntegral, -CFG.kIHMax, CFG.kIHMax);
+} else {
+  state.headingErrorIntegral = 0;  // Reset on detour
+}
+
+const steerPID = CFG.kH * headingError
+               + CFG.kPH * headingErrorRate
+               + CFG.kIH * state.headingErrorIntegral;
+
+// 3. Combine:
+const steerCmd = steerPID + steerFF;
+
+// 4. Adaptive lookahead (modulates lookaheadDist based on curvature):
+const lookaheadAdaptive = CFG.lookaheadFixed * (1 - CFG.lookaheadCurvGain * Math.abs(curvature));
+
+// 5. Pre-emptive speed reduction:
+const speedReductionFF = CFG.ffBrakeGain * Math.abs(steerFF);
+const vDesired = CFG.vMax * (1 - CFG.kTurnSlow * headingError**2 - speedReductionFF);
+```
+
+#### Implementation Strategy
+
+1. **Copy baseline** → `agent_controller_pidff.js`
+2. **Add new CFG params** with defaults (all features OFF: kIH=0, kFF=0)
+3. **Add curvature estimation function** (3-point or 5-point finite difference)
+4. **Update `computeSteering()`** with PID+FF formula
+5. **Update `computeLookahead()`** with adaptive logic
+6. **Update throttle** with pre-emptive braking
+7. **Validate:** Run with defaults → should match baseline (7040)
+
+#### Expected Performance
+
+- **Ceiling:** 7100-7150 (+60-110 pts)
+- **Best case:** Integral + FF synergy eliminates oscillation → +smoothness
+- **Risk:** FF term could destabilize if kFF too high → need careful tuning
+
+#### Experiment Design (50-100 experiments)
+
+**Smoke Tests (5 experiments):**
+1. Baseline validation (all new params = 0)
+2. Integral only (kIH=0.02, kFF=0)
+3. FF only (kIH=0, kFF=0.4)
+4. Both together (kIH=0.02, kFF=0.4)
+5. Aggressive FF (kIH=0.05, kFF=0.6)
+
+**Full Tuning (45-95 experiments):**
+- Phase 1: Sweep kIH per-track (3 tracks × 5 values = 15 experiments)
+- Phase 2: Sweep kFF per-track (3 tracks × 5 values = 15 experiments)
+- Phase 3: Joint tuning (kIH, kFF) for best track (grid search: 15 experiments)
+- Phase 4: Retune kH, kPH with best kIH+kFF (10 experiments)
+- Phase 5: Adaptive lookahead + FF braking (10 experiments)
+- Phase 6: Per-track overrides (20-40 experiments)
+
+**Leverage from baseline:**
+- Lock: kObstDistMin, kObstDistMax, detourBackoffDist (from lessons.md)
+- Reuse: vMax, kV, kTurnSlow (good values from 165 experiments)
+- Adjust: kH, kPH (expect 20-30% reduction with I+FF active)
+
+---
+
+### 4.2 Architecture 3: Simplified MPC
+
+**File:** `agent_controller_mpc.js`
+
+**Control Philosophy:** Replace reactive steering with **predictive optimization**:
+- Sample multiple steering candidates
+- Simulate future trajectories (0.4s horizon)
+- Pick the steering that minimizes cost (CTE + heading + smoothness)
+- Fall back to PD control for obstacle detours
+
+**Key Insight:** MPC can "see around corners" by simulating multiple futures. This is the architectural leap that could close the full 160-point gap.
+
+#### New CFG Parameters
+
+```javascript
+// === MPC ARCHITECTURE ===
+CFG.architecture = "mpc";  // Architecture identifier
+
+// MPC configuration:
+CFG.useMPC = false;             // Enable MPC (default OFF for validation)
+CFG.mpcMode = "path_only";      // Use MPC in path mode, PD for detour
+
+// Cost function weights:
+CFG.W_CTE = 1.0;         // Cross-track error weight (tune: 0.5-2.0)
+CFG.W_HEAD = 0.4;        // Heading error weight (tune: 0.2-0.6)
+CFG.W_SMOOTH = 0.5;      // Steering smoothness weight (tune: 0.3-0.8)
+CFG.W_DISCOUNT = 0.95;   // Discount factor (γ) per step
+
+// Horizon configuration:
+CFG.mpcHorizon = 4;          // Number of lookahead steps (tune: 3-6)
+CFG.mpcDt = 0.1;             // Time step for prediction (3-6 steps = 0.3-0.6s)
+CFG.mpcCandidates = 7;       // Number of steering samples (tune: 5-9)
+CFG.mpcSteerRange = 0.6;     // Sample steering in [-0.6, +0.6] rad
+
+// Existing parameters (REUSE from baseline):
+// - ALL obstacle detection params (unchanged, MPC is path-mode only)
+// - ALL throttle params (unchanged)
+// - ALL EMA/rate-limiter params (unchanged)
+// - kH, kPH (for detour fallback — no retuning needed!)
+```
+
+#### MPC Algorithm (Sampling-Based)
+
+```javascript
+function computeSteeringMPC(pose, path, state, CFG) {
+  if (!CFG.useMPC || state.mode !== "path") {
+    // Fallback to PD control:
+    return computeSteeringPD(pose, path, state, CFG);
+  }
+  
+  // 1. Generate steering candidates:
+  const candidates = [];
+  for (let i = 0; i < CFG.mpcCandidates; i++) {
+    const steer = -CFG.mpcSteerRange + (2 * CFG.mpcSteerRange * i) / (CFG.mpcCandidates - 1);
+    candidates.push(steer);
+  }
+  
+  // 2. Simulate each candidate:
+  let bestSteer = 0;
+  let bestCost = Infinity;
+  
+  for (const steer of candidates) {
+    const cost = simulateAndCost(steer, pose, path, state, CFG);
+    if (cost < bestCost) {
+      bestCost = cost;
+      bestSteer = steer;
+    }
+  }
+  
+  return bestSteer;
+}
+
+function simulateAndCost(steerCmd, pose, path, state, CFG) {
+  let simPose = { ...pose };
+  let cost = 0;
+  let discount = 1.0;
+  
+  for (let step = 0; step < CFG.mpcHorizon; step++) {
+    // Bicycle model forward simulation:
+    const v = state.vCurrent || CFG.vMax;
+    const L = 2.5;  // Wheelbase (m)
+    simPose.heading += (v / L) * Math.tan(steerCmd) * CFG.mpcDt;
+    simPose.x += v * Math.cos(simPose.heading) * CFG.mpcDt;
+    simPose.y += v * Math.sin(simPose.heading) * CFG.mpcDt;
+    
+    // Compute errors at this future step:
+    const proj = projectPoseOnPath(path, simPose);
+    const cte = proj.crossTrackError;
+    const headingError = wrapAngle(proj.pathHeading - simPose.heading);
+    
+    // Accumulate discounted cost:
+    cost += discount * (CFG.W_CTE * cte**2 + CFG.W_HEAD * headingError**2);
+    discount *= CFG.W_DISCOUNT;
+  }
+  
+  // Smoothness penalty (steering change from last command):
+  const steerChange = steerCmd - state.lastSteerCmd;
+  cost += CFG.W_SMOOTH * steerChange**2;
+  
+  return cost;
+}
+```
+
+#### Implementation Strategy
+
+1. **Copy baseline** → `agent_controller_mpc.js`
+2. **Add MPC CFG params** with defaults (useMPC=false for validation)
+3. **Implement bicycle model** (kinematic forward simulation)
+4. **Implement cost function** (CTE + heading + smoothness)
+5. **Implement sampling optimization** (try N candidates, pick best)
+6. **Add mode switch** (MPC for path, PD for detour)
+7. **Validate:** Run with useMPC=false → should match baseline (7040)
+
+#### Expected Performance
+
+- **Ceiling:** 7150-7200 (+110-160 pts)
+- **Best case:** MPC perfectly anticipates curves → eliminates overshoot → +accuracy +smoothness
+- **Risk:** High computation cost (28 sims/tick) could lag → test performance
+
+#### Experiment Design (50-100 experiments)
+
+**Smoke Tests (5 experiments):**
+1. Baseline validation (useMPC=false)
+2. MPC enabled, conservative weights (W_CTE=1.0, W_HEAD=0.4, W_SMOOTH=0.5)
+3. Higher CTE weight (W_CTE=2.0)
+4. Longer horizon (mpcHorizon=6)
+5. More candidates (mpcCandidates=9)
+
+**Full Tuning (45-95 experiments):**
+- Phase 1: Sweep W_CTE (5 values: 0.5, 1.0, 1.5, 2.0, 3.0)
+- Phase 2: Sweep W_HEAD (5 values: 0.2, 0.3, 0.4, 0.5, 0.6)
+- Phase 3: Sweep W_SMOOTH (5 values: 0.2, 0.3, 0.5, 0.7, 1.0)
+- Phase 4: Sweep mpcHorizon (4 values: 3, 4, 5, 6 steps)
+- Phase 5: Joint tuning (best combinations from phases 1-4)
+- Phase 6: Per-track overrides (20-40 experiments)
+
+**Leverage from baseline:**
+- **Critical:** ALL obstacle/detour params unchanged (MPC doesn't touch detour mode!)
+- Reuse: vMax, kV, kTurnSlow (throttle unchanged)
+- Reuse: kH, kPH (for detour fallback — no retuning!)
+
+---
+
+### 4.3 Architecture 4: MPC+PIDFF Hybrid
+
+**File:** `agent_controller_hybrid.js`
+
+**Control Philosophy:** **Synergistic combination:**
+- Use PID+FF to generate a "suggested steering" based on geometry
+- Use MPC to sample around this suggestion and optimize the residual
+- FF handles predictable geometry, MPC handles disturbances/optimization
+
+**Key Insight:** FF tells MPC "where to look", reducing MPC's search space. MPC fine-tunes the FF suggestion. This could be the best of both worlds.
+
+#### New CFG Parameters
+
+```javascript
+// === HYBRID ARCHITECTURE ===
+CFG.architecture = "hybrid";  // Architecture identifier
+
+// All PID+FF params (from Architecture 2):
+CFG.kIH = 0.0;
+CFG.kFF = 0.0;
+CFG.ffLookaheadDist = 8.0;
+// ... (all PID+FF params)
+
+// All MPC params (from Architecture 3):
+CFG.useMPC = false;
+CFG.W_CTE = 1.0;
+CFG.W_HEAD = 0.4;
+CFG.W_SMOOTH = 0.5;
+CFG.mpcHorizon = 4;
+// ... (all MPC params)
+
+// Hybrid-specific:
+CFG.mpcSampleAroundFF = true;  // Sample steering around FF suggestion (not full range)
+CFG.mpcFFSampleRange = 0.3;    // Sample in [FF-0.3, FF+0.3] instead of [-0.6, +0.6]
+```
+
+#### Steering Formula (Hybrid)
+
+```javascript
+function computeSteeringHybrid(pose, path, state, CFG) {
+  if (state.mode !== "path") {
+    // Detour fallback (PD only):
+    return computeSteeringPD(pose, path, state, CFG);
+  }
+  
+  // Step 1: Compute PID+FF suggestion:
+  const curvature = estimateCurvature(pose, path, CFG.ffLookaheadDist);
+  const steerFF = CFG.kFF * curvature;
+  
+  const headingError = wrapAngle(targetHeading - pose.heading);
+  const headingErrorRate = (headingError - state.lastHeadingError) / dt;
+  state.headingErrorIntegral += headingError * dt;  // (with anti-windup)
+  
+  const steerPID = CFG.kH * headingError 
+                 + CFG.kPH * headingErrorRate 
+                 + CFG.kIH * state.headingErrorIntegral;
+  
+  const steerSuggestion = steerPID + steerFF;
+  
+  // Step 2: MPC samples around this suggestion:
+  if (!CFG.useMPC) {
+    return steerSuggestion;  // If MPC disabled, use PID+FF directly
+  }
+  
+  const candidates = [];
+  for (let i = 0; i < CFG.mpcCandidates; i++) {
+    const offset = -CFG.mpcFFSampleRange + (2 * CFG.mpcFFSampleRange * i) / (CFG.mpcCandidates - 1);
+    candidates.push(steerSuggestion + offset);
+  }
+  
+  // Step 3: Simulate and pick best:
+  let bestSteer = steerSuggestion;
+  let bestCost = Infinity;
+  for (const steer of candidates) {
+    const cost = simulateAndCost(steer, pose, path, state, CFG);
+    if (cost < bestCost) {
+      bestCost = cost;
+      bestSteer = steer;
+    }
+  }
+  
+  return bestSteer;
+}
+```
+
+#### Why This Could Work Best
+
+**Synergy:**
+- **FF term** provides geometric intuition (curvature → steering)
+- **PID term** corrects errors (feedback stabilizes FF)
+- **MPC** optimizes the residual (fine-tunes PID+FF suggestion)
+
+**Reduced search space:**
+- MPC doesn't search [-0.6, +0.6] rad (full range)
+- MPC searches [suggestion ± 0.3] rad (local optimization)
+- Faster, more stable, less likely to pick bad steering
+
+**Fallback layers:**
+- If MPC disabled → PID+FF works alone
+- If PID+FF disabled → MPC works alone
+- If both disabled → PD baseline
+
+#### Expected Performance
+
+- **Ceiling:** 7150-7200 (+110-160 pts) — **highest theoretical ceiling**
+- **Best case:** FF eliminates most geometry error, MPC polishes residual → perfect tracking
+- **Risk:** Parameter explosion (need to tune PID+FF AND MPC) → longer experiment time
+
+#### Experiment Design (50-100 experiments)
+
+**Smoke Tests (5 experiments):**
+1. Baseline validation (all features OFF)
+2. PID+FF only (useMPC=false, kIH=0.02, kFF=0.4)
+3. MPC only (kIH=0, kFF=0, useMPC=true)
+4. Hybrid conservative (kIH=0.02, kFF=0.4, useMPC=true, narrow sample range)
+5. Hybrid aggressive (higher weights, wider sample range)
+
+**Full Tuning (45-95 experiments):**
+- **Strategy:** Leverage learnings from Architecture 2 & 3
+- Phase 1: Import best PID+FF params from Architecture 2 results
+- Phase 2: Import best MPC params from Architecture 3 results
+- Phase 3: Joint tuning (tune mpcFFSampleRange: 0.2, 0.3, 0.4)
+- Phase 4: Fine-tune hybrid-specific interactions (20-40 experiments)
+- Phase 5: Per-track overrides (20-40 experiments)
+
+**Critical:** Run this AFTER Architecture 2 & 3 complete, so we can reuse their best params!
+
+---
+
+## 5. Leveraging Existing Data & Experiment Design
+
+### 5.1 Key Learnings from 165 Baseline Experiments
+
+**CRITICAL: Do NOT repeat past mistakes!** Reuse insights from PD control tuning.
+
+**Locked Parameters (from lessons.md):**
+- `kObstDistMin=15, kObstDistMax=25` — Never change (collisions)
+- `detourBackoffDist=6` — Optimal rejoin distance
+- `lookaheadFixed=5-7m` — Track-specific sweet spot
+- `kTurnSlow=0.4-0.6` — Calibrated speed reduction
+- `steerRateLimit=3.0` — Prevents oscillation
+
+**Per-Track Baselines (from context.md):**
+- **S-Curve:** `kH=1.70, kPH=0.25` (aggressive)
+- **Figure-ish:** `kH=1.60, kPH=0.22` (balanced)
+- **Grand Prix:** `kH=1.50, kPH=0.20` (stable)
+
+**Failure Patterns:**
+- `kH > 2.0` → oscillation
+- `kPH > 0.30` → overshoot
+- `lookaheadFixed < 4m` → collisions
+- `vMax > 13.0` → accuracy loss
+
+**Architecture Impact:**
+- **PID+FF:** kH, kPH will drop 20-30% (I+FF add control authority)
+- **MPC:** kH, kPH unchanged (only used in detour mode)
+- **Hybrid:** kH, kPH drop similar to PID+FF
+
+---
+
+### 5.2 Experiment Volume & Timeline
+
+| Architecture | Smoke Tests | Tuning Exp | Total  | Est Time |
+|--------------|-------------|------------|--------|----------|
+| PID+FF       | 5           | 50-70      | 55-75  | 1.5-2h   |
+| MPC          | 5           | 45-65      | 50-70  | 1.5-2h   |
+| Hybrid       | 5           | 45-65      | 50-70  | 1.5-2h   |
+| **TOTAL**    | **15**      | **140-200**| **155-215** | **4-5h** |
+
+**Note:** ~60-90 sec per experiment (30 sec/track × 3 tracks + overhead)
+
+---
+
+### 5.3 Smoke Test Specs (15 tests, ~20 min)
+
+See section 4 for detailed experiment definitions.
+
+**Quick validation:** All 3 architectures with baseline params → expect ~7040 ± 10 pts
+
+---
+## 6. Risk Analysis
+
+### 6.1 Technical Risks
+
+| Risk | Probability | Impact | Mitigation |
+|------|-------------|--------|------------|
+| Integral windup causes oscillation | Medium | High | Anti-windup clamp, reset on mode change |
+| FF overcorrection on tight curves | Medium | High | Start with low kFF (0.1), tune conservatively |
+| Adaptive lookahead regression (repeat of -141 failure) | Low | High | Test with very small gain (0.1–0.3), Figure-ish last |
+| Combined upgrades interact negatively | Low | Medium | Test individually first, then combinations |
+| JS performance degradation (curvature computation) | Very Low | Low | Curvature calc is O(N), N=5-10 → negligible |
+
+### 6.2 Schedule Risks
+
+| Risk | Probability | Mitigation |
+|------|-------------|------------|
+| Automated testing discovers new bugs | Medium | Build in 2-day buffer for debugging |
+| Tuning takes longer than expected | High | Prioritize upgrades #1-2, skip #3-4 if on schedule pressure |
+| Cannot reach 7150 target with code upgrades alone | Low | MPC fallback plan documented in future_upgrades.md |
+
+---
+
+## 7. Success Metrics
+
+### 7.1 Primary Metrics
+
+| Metric | Baseline | Target | Stretch |
+|--------|----------|--------|---------|
+| **Total Score** | 7040 | 7150 | **7200 (PERFECT)** |
+| S-Curve | 2349 | 2375 | 2400 |
+| Figure-ish | 2346 | 2385 | 2400 |
+| Grand Prix | 2345 | 2390 | 2400 |
+| **Accuracy Gap** | 84 pts | ≤40 pts | **0 pts** |
+| **Smoothness Gap** | 76 pts | ≤40 pts | **0 pts** |
+
+### 7.2 Constraints (Hard Requirements)
+
+- ✅ Zero collisions on all tracks
+- ✅ Progress = 700 (maxed) on all tracks
+- ✅ Bonus = 400 (maxed) on all tracks
+- ✅ No divergence events (>15m from path)
+- ✅ **Preserve API contract** (computeLookaheadPoint, computeControl exports)
+
+### 7.3 Code Quality Metrics
+
+- Lines of code added: ≤200 (keep controller lean)
+- New CFG parameters: ≤15 (avoid over-parameterization)
+- Backwards compatibility: All new params = 0 → exact baseline reproduction
+- Performance: MPC overhead <2ms per tick (monitor in browser console)
+
+### 7.4 Timeline Metrics (Aggressive Session)
+
+| Phase | Duration | Deliverable |
+|-------|----------|-------------|
+| Implementation | 90 min | All 5 upgrades coded + baseline validated |
+| Experiment Setup | 30 min | rerun_fgp.py updated with 120+ experiments |
+| Overnight Testing | 3 hours | Automated experiment execution |
+| Analysis & Finalization | 30 min | Select best config, document, commit |
+| **TOTAL** | **~5 hours** | **7150+ score (or identify MPC as blocker)** |
+
+---
+
+## 8. Rollback Plan
+
+If any upgrade causes regression:
+
+1. **Immediate:** Revert to `CFG_STATE` from last KEEP
+2. **Analysis:** Check `rerun_fgp_results.md` for failure pattern
+3. **Decision:**
+   - Regression < 5 pts → Retry with lower gain
+   - Regression ≥ 5 pts OR collision → Disable upgrade, mark as "LOCKED at 0"
+   - Repeated failures → Abandon upgrade, proceed to next
+
+**Rollback Commits:**
+```bash
+git revert <commit-hash>  # Revert the failing KEEP
+git commit -m "ROLLBACK: <exp_name> caused regression/collision"
+```
+
+---
+
+## 9. Dependencies
+
+### 9.1 Code Dependencies
+- `agent_controller_test.js` (single-file architecture MUST be preserved)
+- Existing helper functions: `wrapAngle()`, `clamp()`, `normalize()`
+- State machine: `state.mode`, `state.nearestIndex`, `state.filteredPose`
+
+### 9.2 Testing Infrastructure
+- `rerun_fgp.py` (Playwright-based automation)
+- `rerun_fgp_results.md` (append-only log)
+- Collision detection (MUST use fixed version from Overnight 2.0)
+
+### 9.3 Documentation
+- `context.md` (updated with new best scores)
+- `lessons.md` (new locked parameters)
+- `progress.md` (append experiment results)
+
+---
+
+## 10. Open Questions
+
+1. **Wheelbase calibration:** What is the effective wheelbase `L` for the simulator? (Default: 1.0, needs validation)
+2. **Loop track FF:** Does FF work on closed-loop tracks (Figure-ish, Grand Prix)? May need different handling at loop closure.
+3. **dt measurement:** What is actual tick duration? (Assumed 0.1s, should measure from timestamps)
+4. **Adaptive lookahead retry:** Should we test the *inverse* formula (longer lookahead on curves) given previous failure was in the opposite direction?
+
+**Resolution:** Test during Phase 1 implementation, document findings in progress.md
+
+---
+
+## 11. References
+
+- `future_upgrades.md` — Original upgrade ideas and rationale
+- `context.md` — Current best CFG, bug history, experiment log
+- `lessons.md` — Locked parameters, failed attempts, architecture notes
+- `progress.md` — Full experiment history (165 experiments)
+- Overnight 2.0 results — Collision-clean baseline (7040 score)
+
+---
+
+## 12. Approval & Sign-off
+
+- [ ] Technical specification reviewed
+- [ ] Implementation plan approved
+- [ ] Test matrix validated
+- [ ] Risk mitigation acceptable
+- [ ] Ready to proceed to implementation
+
+**Next Steps:**
+1. Create task breakdown in SQL database
+2. Generate experiment batch definitions
+3. Begin Phase 1 implementation (Integral + Feedforward)
+
+---
+
+*End of Specification Document*
+

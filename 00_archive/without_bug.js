@@ -1,15 +1,10 @@
-// agent_controller_mpc.js
-// Sampling-based MPC controller for Ottopia path tracking challenge.
-// Samples 7 steering candidates, simulates 4-step horizon (0.4s), picks best.
-// useMPC=false by default → identical to baseline (~7040). Enable to activate MPC.
+// ottopia_controller.js
+// Hybrid controller for Ottopia path tracking challenge.
 
 const state = {
   filteredPose: { x: 0, y: 0, heading: 0, speed: 0, initialized: false },
 
   prevSteering: 0,
-  // MPC additions
-  currentPath: null,    // Path reference stored during computeLookaheadPoint
-  lastMpcSteer: 0,      // Previous MPC steering (for smoothness cost)
 
   lapDoneFlag: false,
   lapMidReached: false,
@@ -51,17 +46,6 @@ const CFG = {
   kPH: 0.25,
   vSoft: 0.8,
   maxSteerStep: 0.07,
-  // MPC additions (useMPC=false → identical to baseline for validation)
-  useMPC: false,         // Feature flag: enable sampling-based MPC
-  W_CTE: 1.0,            // Cost weight: cross-track error (tune: 0.5-3.0)
-  W_HEAD: 0.4,           // Cost weight: heading error (tune: 0.2-0.8)
-  W_SMOOTH: 0.5,         // Cost weight: steering smoothness (tune: 0.2-1.0)
-  W_DISCOUNT: 0.95,      // Temporal discount factor (tune: 0.85-1.0)
-  mpcHorizon: 4,         // Prediction horizon in steps (tune: 3-6)
-  mpcDt: 0.1,            // Time per step in seconds (= 1/10 Hz sampling)
-  mpcCandidates: 7,      // Number of steering candidates (tune: 5-11)
-  mpcSteerRange: 1.5,    // Candidate range: sample in [-1.5, +1.5] steerRaw space
-  mpcTurnRate: 0.5,      // Angular velocity = steerRaw * speed * mpcTurnRate (tune: 0.3-0.8)
 
   kTurnSlow: 0.5,
   turnRef: 1.1,
@@ -125,54 +109,17 @@ const CFG_UNIVERSAL_BEST = JSON.parse(JSON.stringify(CFG));
 // trackId: 0=S-Curve, 1=Figure-ish, 2=Grand Prix, -1/unknown → fallback to CFG_UNIVERSAL_BEST
 const CFG_TRACK_OVERRIDES = {
   0: {  // S-Curve
-    kV: 1.00,
-    maxSteerStep: 0.06,
-    kH: 1.60,
-    kPH: 0.15,
-    kTurnSlow: 0.55,
-    throttleAlpha: 0.75,
-    betaHeading: 0.25,
-    useMPC: true,
-    mpcTurnRate: 0.80,
-    W_CTE: 0.50,
-    W_HEAD: 1.20,
-    W_SMOOTH: 0.10,
-    mpcHorizon: 6,
-    fixedInputCalib: { alphaOffset: -0.10, vMaxCap: 5.00 },
+    betaSpeed: 0.08,
+    fixedInputCalib: { alphaOffset: -0.10 },
   },
   1: {  // Figure-ish
-    vSoft: 0.65,
-    endApproachDist: 4.00,
-    endStopDist: 1.50,
-    endArmTicks: 2,
-    betaSpeed: 0.10,
-    kH: 1.25,
-    kPH: 0.06,
-    steeringScale: 0.57,
-    kTurnSlow: 0.60,
-    Ndetect: 2,
-    bypassMinScale: 0.65,
-    detourPathBlend: 0.15,
-    kCT: 0.50,
-    useMPC: true,
-    mpcTurnRate: 0.45,
-    W_HEAD: 0.80,
-    mpcHorizon: 8,
-    fixedInputCalib: { vMaxCap: 6.00 },
+    vSoft: 0.70,
   },
   2: {  // Grand Prix
-    kH: 1.45,
-    kPH: 0.05,
+    kH: 1.55,
+    kPH: 0.15,
     betaHeading: 0.25,
-    Ndetect: 2,
-    useMPC: true,
-    mpcTurnRate: 0.55,
-    W_CTE: 2.00,
-    W_HEAD: 0.80,
-    mpcHorizon: 6,
-    W_SMOOTH: 1.20,
-    W_DISCOUNT: 1.00,
-    fixedInputCalib: { steeringScale: 0.50, alphaOffset: -0.10, lookaheadScale: 0.95, vMaxCap: 5.50 },
+    fixedInputCalib: { steeringScale: 0.52, alphaOffset: -0.10, lookaheadScale: 0.95 },
   },
 };
 
@@ -254,8 +201,6 @@ function hardResetControllerState(pose) {
   state.filteredPose.speed = pose.speed;
 
   state.prevSteering = 0;
-  state.currentPath = null;
-  state.lastMpcSteer = 0;
   state.prevThrottle = 0;
 
   state.lapDoneFlag = false;
@@ -689,121 +634,10 @@ function limitTargetDistance(origin, target, maxDist) {
   return { x: origin.x + dx * s, y: origin.y + dy * s };
 }
 
-// Project a simulated (x, y) position onto the path and return CTE and path heading.
-// Searches within a window around the current nearest index to keep it fast.
-function mpcProjectOnPath(simX, simY, path, nearestIdx) {
-  const n = path.length;
-  const searchFwd = 12;
-  const lo = Math.max(0, nearestIdx - 2);
-  const hi = Math.min(n - 2, nearestIdx + searchFwd);
-
-  let bestD2 = Infinity;
-  let bestCTE = 0;
-  let bestPathH = 0;
-
-  for (let i = lo; i <= hi; i++) {
-    const a = path[i];
-    const b = path[i + 1];
-    const p = projectPointToSegment(simX, simY, a.x, a.y, b.x, b.y);
-    if (p.d2 < bestD2) {
-      bestD2 = p.d2;
-      const n2 = normalize(-p.seg.y, p.seg.x);
-      bestCTE = dot(simX - p.x, simY - p.y, n2.x, n2.y);
-      bestPathH = Math.atan2(p.seg.y, p.seg.x);
-    }
-  }
-
-  return { cte: bestCTE, pathH: bestPathH };
-}
-
-// Simulate a steering candidate over the MPC horizon and return total discounted cost.
-// steerRaw: candidate in the same space as the PD steerRaw (before kSteering scaling)
-// kSteering: effective steering gain (kSteeringUI * steeringScale), needed for accurate model
-function mpcSimulateCost(steerRaw, fPose, path, nearestIdx, lastMpcSteer, CFG, kSteering) {
-  let simX = fPose.x;
-  let simY = fPose.y;
-  let simH = fPose.heading;
-  const v = Math.max(0.5, fPose.speed);
-  const n = path.length;
-
-  // Convert steerRaw to actual steering command (matches computeControl)
-  const steerCmd = Math.max(-1, Math.min(1, kSteering * steerRaw));
-
-  // Track nearestIdx monotonically — prevents wrong-loop projection on figure-8.
-  let simIdx = nearestIdx;
-
-  let cost = 0;
-  let discount = 1.0;
-
-  for (let step = 0; step < CFG.mpcHorizon; step++) {
-    // Heading-rate kinematic model using actual steerCmd (not raw value)
-    simH = wrapAngle(simH + steerCmd * v * CFG.mpcTurnRate * CFG.mpcDt);
-    simX += v * Math.cos(simH) * CFG.mpcDt;
-    simY += v * Math.sin(simH) * CFG.mpcDt;
-
-    // Advance simIdx forward-only: find nearest segment in [simIdx, simIdx+6].
-    // Never search backward — prevents wrong-loop mapping at figure-8 crossover.
-    const lo = simIdx;
-    const hi = Math.min(n - 2, simIdx + 6);
-    let bestD2 = Infinity;
-    let bestI = simIdx;
-    for (let i = lo; i <= hi; i++) {
-      const a = path[i], b = path[i + 1];
-      const p = projectPointToSegment(simX, simY, a.x, a.y, b.x, b.y);
-      if (p.d2 < bestD2) { bestD2 = p.d2; bestI = i; }
-    }
-    simIdx = bestI;
-
-    const a = path[simIdx], b = path[simIdx + 1];
-    const proj = projectPointToSegment(simX, simY, a.x, a.y, b.x, b.y);
-    const seg = { x: b.x - a.x, y: b.y - a.y };
-    const segLen = Math.hypot(seg.x, seg.y) || 1;
-    const segN = { x: seg.x / segLen, y: seg.y / segLen };
-    const normN = { x: -segN.y, y: segN.x };
-    const cte = (simX - proj.x) * normN.x + (simY - proj.y) * normN.y;
-    const pathH = Math.atan2(seg.y, seg.x);
-    const headErr = wrapAngle(pathH - simH);
-    cost += discount * (CFG.W_CTE * cte * cte + CFG.W_HEAD * headErr * headErr);
-    discount *= CFG.W_DISCOUNT;
-  }
-
-  // Smoothness: penalize large changes from previous MPC steering
-  const dSteer = steerRaw - lastMpcSteer;
-  cost += CFG.W_SMOOTH * dSteer * dSteer;
-
-  return cost;
-}
-
-// Main MPC steering optimizer. Returns best steerRaw, or null to fall back to PD.
-// kSteering is the effective steering gain used in computeControl (kSteeringUI * steeringScale).
-function computeSteeringMPC(fPose, state, CFG, kSteering) {
-  if (!CFG.useMPC || state.mode !== "path") return null;
-  // Forward-only monotonic index tracking in mpcSimulateCost prevents the robot
-  // from rewarding shortcuts (spatial projection jump-ahead). Safe for all track types.
-  const path = state.currentPath;
-  if (!path || path.length < 4) return null;
-
-  let bestSteer = 0;
-  let bestCost = Infinity;
-
-  for (let i = 0; i < CFG.mpcCandidates; i++) {
-    const steer = -CFG.mpcSteerRange + (2 * CFG.mpcSteerRange * i) / (CFG.mpcCandidates - 1);
-    const cost = mpcSimulateCost(steer, fPose, path, state.nearestIndex, state.lastMpcSteer, CFG, kSteering);
-    if (cost < bestCost) {
-      bestCost = cost;
-      bestSteer = steer;
-    }
-  }
-
-  state.lastMpcSteer = bestSteer;
-  return bestSteer;
-}
-
 export function computeLookaheadPoint(path, pose, lookaheadDist) {
   const fPose = updateFilteredPose(pose);
   maybeResetOnPathChange(path);
   applyTrackCFG();
-  state.currentPath = Array.isArray(path) ? path : null;
 
   if (!Array.isArray(path) || path.length === 0) {
     return {
@@ -882,9 +716,8 @@ export function computeControl(pose, targetPoint, params, obstacles) {
     : alphaUI;
 
   const obs = Array.isArray(obstacles) ? obstacles : [];
-  if (internal.pathIsLoop && !state.pathMeta.isLoop8) {
-    // Loop tracks (GP) should never trigger terminal stop behavior.
-    // isLoop8 (Figure-ish) is excluded: it IS an open path that needs to stop at its endpoint.
+  if (internal.pathIsLoop) {
+    // Loop tracks should never trigger terminal stop behavior.
     internal.finalHold.active = false;
     internal.finalHold.ticks = 0;
     internal.nearEndTicks = 0;
@@ -922,7 +755,7 @@ export function computeControl(pose, targetPoint, params, obstacles) {
   //   change the `return { throttle: 0, steering: 0 }` block below to a
   //   smooth-brake path-following routine.
   if (state.pathMeta.isLoop8 && state.pathMeta.initialized && !state.lapDoneFlag) {
-    if (state.nearestIndex >= state.pathMeta.len - 2 && startDist < 2.5) {
+    if (state.nearestIndex >= state.pathMeta.len - 1) {
       state.lapDoneFlag = true;
     }
   }
@@ -933,13 +766,8 @@ export function computeControl(pose, targetPoint, params, obstacles) {
   }
   const terminalEligibleRaw =
     state.pathMeta.initialized &&
-    // pathIsLoop=true blocks terminalMode (correct for GP closed circuit).
-    // But Figure-ish (isLoop8) is an open path whose end happens to be near start
-    // → pathIsLoop fires incorrectly → explicitly allow terminalMode for isLoop8.
-    (!internal.pathIsLoop || state.pathMeta.isLoop8) &&
-    (state.pathMeta.isLoop8
-      ? state.nearestIndex >= state.pathMeta.len - 3  // last 3 waypoints only (crossing is ~index 5, end is index 9)
-      : startDist > CFG.startEndGuardDist);
+    !internal.pathIsLoop &&
+    startDist > CFG.startEndGuardDist;
   const nearEndIndex =
     terminalEligibleRaw &&
     // Strict gate: only consider terminal stop when projection reached the final segment.
@@ -1112,14 +940,10 @@ export function computeControl(pose, targetPoint, params, obstacles) {
   const eCT = dot(fPose.x - state.projPoint.x, fPose.y - state.projPoint.y, normal.x, normal.y);
 
   const lowSpeedWeight = clamp((fPose.speed + 0.20) / 1.0, 0.25, 1.0);
-  
-  // MPC: in path mode, use sampling-based optimizer instead of PD formula
-  const mpcResult = computeSteeringMPC(fPose, state, CFG, kSteering);
-  const steerRaw = mpcResult !== null
-    ? mpcResult
-    : (CFG.kH * eHeading +
-       (CFG.kCT * lowSpeedWeight) * Math.atan2(eCT, CFG.vSoft + Math.max(0, fPose.speed)) +
-       (CFG.kPH * lowSpeedWeight) * ePathHeading);
+  const steerRaw =
+    CFG.kH * eHeading +
+    (CFG.kCT * lowSpeedWeight) * Math.atan2(eCT, CFG.vSoft + Math.max(0, fPose.speed)) +
+    (CFG.kPH * lowSpeedWeight) * ePathHeading;
 
   const steerCmd = clamp(kSteering * steerRaw, -1, 1);
 
@@ -1177,3 +1001,19 @@ export function computeControl(pose, targetPoint, params, obstacles) {
 
   return { throttle, steering };
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

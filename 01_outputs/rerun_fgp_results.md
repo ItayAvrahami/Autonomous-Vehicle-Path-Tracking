@@ -251,3 +251,25 @@
 > **S-Curve:**    acc=878 sm=371
 > **Figure-ish:** acc=869 sm=377
 > **Grand Prix:**  acc=869 sm=376
+| FW-A1 | F-ish forwardWindow 15→10 (smaller: reduce crossover confusion at bowtie intersection) | 878 | 371 | 0 | 0 | 869 | 376 | 4694 | -2346 | ❌ REJECT(COLLISION) | Δ-2346. Figure-ish: acc-869 sm-377 |
+| FW-A2 | F-ish forwardWindow 15→8 (aggressive small: tighter nearest-point search on F-ish) | 878 | 371 | 869 | 377 | 869 | 376 | 7040 | +0 | ❌ REJECT | Δ+0. no component change |
+| FW-A3 | F-ish forwardWindow 15→12 (micro step down: between current 15 and safer 10) | 878 | 371 | 869 | 377 | 869 | 376 | 7040 | +0 | ❌ REJECT | Δ+0. no component change |
+| FW-A4 | F-ish forwardWindow 15→20 (larger: better post-bypass rejoin, wider search ahead) | 878 | 371 | 869 | 377 | 869 | 376 | 7040 | +0 | ❌ REJECT | Δ+0. no component change |
+| FW-A5 | F-ish forwardWindow 15→25 (aggressive large: maximum look-ahead on F-ish) | 878 | 371 | 869 | 377 | 869 | 376 | 7040 | +0 | ❌ REJECT | Δ+0. no component change |
+| FW-B1 | GP forwardWindow 15→20 (larger: smoother nearest-point on GP curves) | 878 | 371 | 869 | 377 | 869 | 376 | 7040 | +0 | ❌ REJECT | Δ+0. no component change |
+| FW-B2 | GP forwardWindow 15→25 (aggressive large: maximum look-ahead on GP oval) | 878 | 371 | 869 | 377 | 869 | 376 | 7040 | +0 | ❌ REJECT | Δ+0. no component change |
+| FW-B3 | GP forwardWindow 15→10 (smaller: tighter search on GP — does it help or hurt?) | 878 | 371 | 869 | 377 | 869 | 376 | 7040 | +0 | ❌ REJECT | Δ+0. no component change |
+| FW-C1 | S-Curve forwardWindow 15→20 (larger: better path tracking on S-bends) | 878 | 371 | 869 | 377 | 869 | 376 | 7040 | +0 | ❌ REJECT | Δ+0. no component change |
+| FW-C2 | S-Curve forwardWindow 15→10 (smaller: tighter tracking on S-Curve segments) | 878 | 371 | 869 | 377 | 869 | 376 | 7040 | +0 | ❌ REJECT | Δ+0. no component change |
+| FW-D1 | F-ish backWindow 2→3 (one step more backward tolerance at bowtie crossover) | 878 | 371 | 869 | 377 | 869 | 376 | 7040 | +0 | ❌ REJECT | Δ+0. no component change |
+| FW-D2 | F-ish backWindow 2→4 (more backward tolerance: does it help crossover recovery?) | 878 | 371 | 869 | 377 | 869 | 376 | 7040 | +0 | ❌ REJECT | Δ+0. no component change |
+| FW-E1 | F-ish [forwardWindow→10 + backWindow→3] (tighter forward + slightly wider backward) | 878 | 371 | 869 | 377 | 869 | 376 | 7040 | +0 | ❌ REJECT | Δ+0. no component change |
+| FW-E2 | GP [forwardWindow→20 + backWindow→3] (wider search both directions on GP oval) | 878 | 371 | 869 | 377 | 869 | 376 | 7040 | +0 | ❌ REJECT | Δ+0. no component change |
+| FW-E3 | F-ish [forwardWindow→8 + backWindow→4] (very tight forward, wider backward — crossover pair) | 878 | 371 | 869 | 377 | 869 | 376 | 7040 | +0 | ❌ REJECT | Δ+0. no component change |
+
+> **Session ended:** 2026-04-08T22:10:55.496551
+> **Final rollingBest:** 7040 (gain +0 vs start 7040)
+> **Kept:** 0  |  **Tried:** 165
+> **S-Curve:**    acc=878 sm=371
+> **Figure-ish:** acc=869 sm=377
+> **Grand Prix:**  acc=869 sm=376

@@ -1,0 +1,4110 @@
+[
+  {
+    "id": "P4-H4",
+    "desc": "GP lookaheadScale 1.0\u21921.05 (wider target on GP straights)",
+    "total": 6986,
+    "delta": -1,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-1. Grand Prix: acc-1 sm+0",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 862,
+        "smooth": 372,
+        "total": 2334
+      }
+    },
+    "timestamp": "2026-04-06T01:00:09.706136"
+  },
+  {
+    "id": "P4-H5",
+    "desc": "Figure-ish lookaheadScale 1.0\u21921.05 (wider target on dense bowtie)",
+    "total": 6902,
+    "delta": -85,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-85. Figure-ish: acc-85 sm+0",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 772,
+        "smooth": 361,
+        "total": 2233
+      },
+      "Grand Prix": {
+        "acc": 863,
+        "smooth": 372,
+        "total": 2335
+      }
+    },
+    "timestamp": "2026-04-06T01:05:59.651435"
+  },
+  {
+    "id": "P4-H23",
+    "desc": "S-Curve lookaheadScale 1.0\u21920.95 (tighter target on hairpins)",
+    "total": 6948,
+    "delta": -39,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-39. S-Curve: acc-34 sm-5",
+    "scores": {
+      "S-Curve": {
+        "acc": 838,
+        "smooth": 357,
+        "total": 2295
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 863,
+        "smooth": 372,
+        "total": 2335
+      }
+    },
+    "timestamp": "2026-04-06T01:11:49.455370"
+  },
+  {
+    "id": "P4-H24",
+    "desc": "GP lookaheadScale 1.0\u21921.10 (push further if H4 rejected)",
+    "total": 6984,
+    "delta": -3,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-3. Grand Prix: acc-3 sm+0",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 860,
+        "smooth": 372,
+        "total": 2332
+      }
+    },
+    "timestamp": "2026-04-06T01:17:39.203440"
+  },
+  {
+    "id": "P4-H25",
+    "desc": "GP lookaheadScale 1.0\u21920.95 (shorter on GP curves)",
+    "total": 6989,
+    "delta": 2,
+    "decision": "\u2705 KEEP",
+    "insight": "\u2705 KEEP \u0394+2. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T01:23:29.881836"
+  },
+  {
+    "id": "P4-H26",
+    "desc": "Figure-ish lookaheadScale 1.0\u21920.95 (tighter on bowtie \u2014 was +0 at 1.05)",
+    "total": 6935,
+    "delta": -54,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-54. Figure-ish: acc-55 sm+1",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 802,
+        "smooth": 362,
+        "total": 2264
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T01:29:20.203803"
+  },
+  {
+    "id": "P4-H6",
+    "desc": "Figure-ish alphaOffset universal -0.08\u2192isolated -0.10",
+    "total": 6967,
+    "delta": -22,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-22. Figure-ish: acc-25 sm+3",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 832,
+        "smooth": 364,
+        "total": 2296
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T01:35:09.980280"
+  },
+  {
+    "id": "P4-H53",
+    "desc": "S-Curve alphaOffset -0.10\u2192-0.12 (more smoothing on S-Curve)",
+    "total": 6956,
+    "delta": -33,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-33. S-Curve: acc-33 sm+0",
+    "scores": {
+      "S-Curve": {
+        "acc": 839,
+        "smooth": 362,
+        "total": 2301
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T01:40:59.643361"
+  },
+  {
+    "id": "P4-H7",
+    "desc": "GP throttleAlpha 0.60\u21920.65 (responsive on GP speed changes)",
+    "total": 6989,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T01:46:49.476137"
+  },
+  {
+    "id": "P4-H8",
+    "desc": "Figure-ish throttleAlpha 0.60\u21920.65 (complex speed at bowtie crossover)",
+    "total": 6981,
+    "delta": -8,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-8. Figure-ish: acc-7 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 850,
+        "smooth": 360,
+        "total": 2310
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T01:52:39.242678"
+  },
+  {
+    "id": "P4-H27",
+    "desc": "S-Curve throttleAlpha 0.60\u21920.55 (slightly calmer on hairpins)",
+    "total": 6983,
+    "delta": -6,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-6. S-Curve: acc-5 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 867,
+        "smooth": 361,
+        "total": 2328
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T01:58:29.115776"
+  },
+  {
+    "id": "P4-H28_t",
+    "desc": "S-Curve throttleAlpha 0.60\u21920.70 (more responsive on S-Curve)",
+    "total": 6988,
+    "delta": -1,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-1. S-Curve: acc-1 sm+0",
+    "scores": {
+      "S-Curve": {
+        "acc": 871,
+        "smooth": 362,
+        "total": 2333
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T02:04:18.990623"
+  },
+  {
+    "id": "P4-H29",
+    "desc": "Figure-ish throttleAlpha 0.60\u21920.70 (even more responsive on bowtie)",
+    "total": 6983,
+    "delta": -6,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-6. Figure-ish: acc-6 sm+0",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 851,
+        "smooth": 361,
+        "total": 2312
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T02:10:08.871569"
+  },
+  {
+    "id": "P4-H30",
+    "desc": "GP throttleAlpha 0.60\u21920.70 (more aggressive on GP)",
+    "total": 6989,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. Grand Prix: acc+1 sm+1",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T09:03:42.828417"
+  },
+  {
+    "id": "P4-H31",
+    "desc": "S-Curve kLookSpeed 0.20\u21920.15 (less speed-dep lookahead; fewer hairpin cuts)",
+    "total": 6911,
+    "delta": -78,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-78. S-Curve: acc-72 sm-6; Grand Prix: acc+1 sm+1",
+    "scores": {
+      "S-Curve": {
+        "acc": 800,
+        "smooth": 356,
+        "total": 2256
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T09:09:32.303470"
+  },
+  {
+    "id": "P4-H32",
+    "desc": "S-Curve kLookSpeed 0.20\u21920.25 (more speed-dep lookahead on S-Curve)",
+    "total": 6976,
+    "delta": -13,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-13. S-Curve: acc-17 sm+4; Grand Prix: acc+1 sm+1",
+    "scores": {
+      "S-Curve": {
+        "acc": 855,
+        "smooth": 366,
+        "total": 2321
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T09:15:21.869273"
+  },
+  {
+    "id": "P4-H33",
+    "desc": "Figure-ish kLookSpeed 0.20\u21920.15 (less speed-dep on dense bowtie)",
+    "total": 6814,
+    "delta": -175,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-175. Figure-ish: acc-176 sm+1; Grand Prix: acc+1 sm+1",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 681,
+        "smooth": 362,
+        "total": 2143
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T09:21:11.488469"
+  },
+  {
+    "id": "P4-H34",
+    "desc": "Figure-ish kLookSpeed 0.20\u21920.25 (more speed-dep on bowtie)",
+    "total": 6925,
+    "delta": -64,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-64. Figure-ish: acc-67 sm+3; Grand Prix: acc+1 sm+1",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 790,
+        "smooth": 364,
+        "total": 2254
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T09:27:01.101922"
+  },
+  {
+    "id": "P4-H35",
+    "desc": "GP kLookSpeed 0.20\u21920.25 (more speed-dep on GP long straights)",
+    "total": 6983,
+    "delta": -6,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-6. Grand Prix: acc-4 sm+0",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 859,
+        "smooth": 372,
+        "total": 2331
+      }
+    },
+    "timestamp": "2026-04-06T09:32:50.722424"
+  },
+  {
+    "id": "P4-H36",
+    "desc": "GP kLookSpeed 0.20\u21920.30 (large boost on GP)",
+    "total": 6971,
+    "delta": -18,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-18. Grand Prix: acc-15 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 848,
+        "smooth": 371,
+        "total": 2319
+      }
+    },
+    "timestamp": "2026-04-06T09:38:40.303831"
+  },
+  {
+    "id": "P4-H37",
+    "desc": "S-Curve betaPos 0.20\u21920.15 (smoother position estimate on hairpins)",
+    "total": 6941,
+    "delta": -48,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-48. S-Curve: acc-53 sm+5; Grand Prix: acc+1 sm+1",
+    "scores": {
+      "S-Curve": {
+        "acc": 819,
+        "smooth": 367,
+        "total": 2286
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T09:44:29.878859"
+  },
+  {
+    "id": "P4-H38",
+    "desc": "S-Curve betaPos 0.20\u21920.25 (faster position on S-Curve)",
+    "total": 6972,
+    "delta": -17,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-17. S-Curve: acc-13 sm-4; Grand Prix: acc+1 sm+1",
+    "scores": {
+      "S-Curve": {
+        "acc": 859,
+        "smooth": 358,
+        "total": 2317
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T09:50:19.406433"
+  },
+  {
+    "id": "P4-H39",
+    "desc": "Figure-ish betaPos 0.20\u21920.15 (smoother position on bowtie)",
+    "total": 6873,
+    "delta": -116,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-116. Figure-ish: acc-122 sm+6; Grand Prix: acc+1 sm+1",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 735,
+        "smooth": 367,
+        "total": 2202
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T09:56:09.088675"
+  },
+  {
+    "id": "P4-H40",
+    "desc": "GP betaPos 0.20\u21920.15 (smoother position on GP)",
+    "total": 6984,
+    "delta": -5,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-5. Grand Prix: acc-2 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 861,
+        "smooth": 371,
+        "total": 2332
+      }
+    },
+    "timestamp": "2026-04-06T10:01:58.539051"
+  },
+  {
+    "id": "P4-H42",
+    "desc": "S-Curve betaSpeed 0.10\u21920.08 (smoother speed on tight S-turns)",
+    "total": 6899,
+    "delta": -90,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-90. S-Curve: acc-83 sm-7; Grand Prix: acc+1 sm+1",
+    "scores": {
+      "S-Curve": {
+        "acc": 789,
+        "smooth": 355,
+        "total": 2244
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T10:45:52.037491"
+  },
+  {
+    "id": "P4-H42",
+    "desc": "S-Curve betaSpeed 0.10\u21920.08 (smoother speed on tight S-turns)",
+    "total": 2244,
+    "delta": -4745,
+    "decision": "\u274c REJECT(COLLISION)",
+    "insight": "\u274c REJECT(COLLISION) \u0394-4745. S-Curve: acc-83 sm-7; Figure-ish: acc-857 sm-361; Grand Prix: acc-863 sm-372",
+    "scores": {
+      "S-Curve": {
+        "acc": 789,
+        "smooth": 355,
+        "total": 2244
+      },
+      "Figure-ish": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Grand Prix": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      }
+    },
+    "timestamp": "2026-04-06T10:54:48.391128"
+  },
+  {
+    "id": "P4-H43",
+    "desc": "S-Curve betaSpeed 0.10\u21920.15 (faster speed on S-Curve)",
+    "total": 0,
+    "delta": -6989,
+    "decision": "\u274c REJECT(COLLISION)",
+    "insight": "\u274c REJECT(COLLISION) \u0394-6989. S-Curve: acc-872 sm-362; Figure-ish: acc-857 sm-361; Grand Prix: acc-863 sm-372",
+    "scores": {
+      "S-Curve": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Figure-ish": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Grand Prix": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      }
+    },
+    "timestamp": "2026-04-06T11:00:38.385293"
+  },
+  {
+    "id": "P4-H44",
+    "desc": "Figure-ish betaSpeed 0.10\u21920.15 (faster speed on bowtie transitions)",
+    "total": 0,
+    "delta": -6989,
+    "decision": "\u274c REJECT(COLLISION)",
+    "insight": "\u274c REJECT(COLLISION) \u0394-6989. S-Curve: acc-872 sm-362; Figure-ish: acc-857 sm-361; Grand Prix: acc-863 sm-372",
+    "scores": {
+      "S-Curve": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Figure-ish": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Grand Prix": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      }
+    },
+    "timestamp": "2026-04-06T11:06:28.328113"
+  },
+  {
+    "id": "P4-H45",
+    "desc": "GP betaSpeed 0.10\u21920.15 (faster speed response on GP)",
+    "total": 0,
+    "delta": -6989,
+    "decision": "\u274c REJECT(COLLISION)",
+    "insight": "\u274c REJECT(COLLISION) \u0394-6989. S-Curve: acc-872 sm-362; Figure-ish: acc-857 sm-361; Grand Prix: acc-863 sm-372",
+    "scores": {
+      "S-Curve": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Figure-ish": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Grand Prix": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      }
+    },
+    "timestamp": "2026-04-06T11:12:18.289910"
+  },
+  {
+    "id": "P4-H46",
+    "desc": "GP betaSpeed 0.10\u21920.20 (even faster speed on GP long straights)",
+    "total": 0,
+    "delta": -6989,
+    "decision": "\u274c REJECT(COLLISION)",
+    "insight": "\u274c REJECT(COLLISION) \u0394-6989. S-Curve: acc-872 sm-362; Figure-ish: acc-857 sm-361; Grand Prix: acc-863 sm-372",
+    "scores": {
+      "S-Curve": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Figure-ish": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Grand Prix": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      }
+    },
+    "timestamp": "2026-04-06T11:18:08.188352"
+  },
+  {
+    "id": "P4-H47",
+    "desc": "S-Curve forwardWindow 15\u219212 (tighter candidate window on hairpins)",
+    "total": 0,
+    "delta": -6989,
+    "decision": "\u274c REJECT(COLLISION)",
+    "insight": "\u274c REJECT(COLLISION) \u0394-6989. S-Curve: acc-872 sm-362; Figure-ish: acc-857 sm-361; Grand Prix: acc-863 sm-372",
+    "scores": {
+      "S-Curve": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Figure-ish": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Grand Prix": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      }
+    },
+    "timestamp": "2026-04-06T11:23:58.139538"
+  },
+  {
+    "id": "P4-H48",
+    "desc": "S-Curve forwardWindow 15\u219218 (wider window on S-Curve)",
+    "total": 0,
+    "delta": -6989,
+    "decision": "\u274c REJECT(COLLISION)",
+    "insight": "\u274c REJECT(COLLISION) \u0394-6989. S-Curve: acc-872 sm-362; Figure-ish: acc-857 sm-361; Grand Prix: acc-863 sm-372",
+    "scores": {
+      "S-Curve": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Figure-ish": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Grand Prix": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      }
+    },
+    "timestamp": "2026-04-06T11:29:48.026609"
+  },
+  {
+    "id": "P4-H49",
+    "desc": "Figure-ish forwardWindow 15\u219212 (tighter on dense bowtie to avoid branch jump)",
+    "total": 0,
+    "delta": -6989,
+    "decision": "\u274c REJECT(COLLISION)",
+    "insight": "\u274c REJECT(COLLISION) \u0394-6989. S-Curve: acc-872 sm-362; Figure-ish: acc-857 sm-361; Grand Prix: acc-863 sm-372",
+    "scores": {
+      "S-Curve": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Figure-ish": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Grand Prix": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      }
+    },
+    "timestamp": "2026-04-06T11:35:37.962133"
+  },
+  {
+    "id": "P4-H50",
+    "desc": "Figure-ish forwardWindow 15\u219218 (wider window on bowtie)",
+    "total": 0,
+    "delta": -6989,
+    "decision": "\u274c REJECT(COLLISION)",
+    "insight": "\u274c REJECT(COLLISION) \u0394-6989. S-Curve: acc-872 sm-362; Figure-ish: acc-857 sm-361; Grand Prix: acc-863 sm-372",
+    "scores": {
+      "S-Curve": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Figure-ish": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Grand Prix": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      }
+    },
+    "timestamp": "2026-04-06T11:41:27.870260"
+  },
+  {
+    "id": "P4-H51",
+    "desc": "GP forwardWindow 15\u219218 (wider window for GP long straights)",
+    "total": 0,
+    "delta": -6989,
+    "decision": "\u274c REJECT(COLLISION)",
+    "insight": "\u274c REJECT(COLLISION) \u0394-6989. S-Curve: acc-872 sm-362; Figure-ish: acc-857 sm-361; Grand Prix: acc-863 sm-372",
+    "scores": {
+      "S-Curve": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Figure-ish": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Grand Prix": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      }
+    },
+    "timestamp": "2026-04-06T11:47:17.831151"
+  },
+  {
+    "id": "P4-H52",
+    "desc": "GP forwardWindow 15\u219220 (even wider on GP)",
+    "total": 0,
+    "delta": -6989,
+    "decision": "\u274c REJECT(COLLISION)",
+    "insight": "\u274c REJECT(COLLISION) \u0394-6989. S-Curve: acc-872 sm-362; Figure-ish: acc-857 sm-361; Grand Prix: acc-863 sm-372",
+    "scores": {
+      "S-Curve": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Figure-ish": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Grand Prix": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      }
+    },
+    "timestamp": "2026-04-06T11:53:07.786184"
+  },
+  {
+    "id": "P4-H9",
+    "desc": "GP maxSteerStep 0.07\u21920.06 (catastrophic globally due to hairpins; GP has NONE)",
+    "total": 2334,
+    "delta": -4655,
+    "decision": "\u274c REJECT(COLLISION)",
+    "insight": "\u274c REJECT(COLLISION) \u0394-4655. Figure-ish: acc-857 sm-361; Grand Prix: acc-863 sm-372",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Grand Prix": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      }
+    },
+    "timestamp": "2026-04-06T11:58:57.772640"
+  },
+  {
+    "id": "P4-H54",
+    "desc": "GP maxSteerStep 0.07\u21920.065 (half step \u2014 safer intermediate)",
+    "total": 0,
+    "delta": -6989,
+    "decision": "\u274c REJECT(COLLISION)",
+    "insight": "\u274c REJECT(COLLISION) \u0394-6989. S-Curve: acc-872 sm-362; Figure-ish: acc-857 sm-361; Grand Prix: acc-863 sm-372",
+    "scores": {
+      "S-Curve": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Figure-ish": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Grand Prix": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      }
+    },
+    "timestamp": "2026-04-06T12:04:47.737120"
+  },
+  {
+    "id": "P4-H55",
+    "desc": "S-Curve maxSteerStep 0.07\u21920.08 (P3-H9 rejected at 0.08; retrying fresh)",
+    "total": 0,
+    "delta": -6989,
+    "decision": "\u274c REJECT(COLLISION)",
+    "insight": "\u274c REJECT(COLLISION) \u0394-6989. S-Curve: acc-872 sm-362; Figure-ish: acc-857 sm-361; Grand Prix: acc-863 sm-372",
+    "scores": {
+      "S-Curve": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Figure-ish": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Grand Prix": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      }
+    },
+    "timestamp": "2026-04-06T12:10:37.656288"
+  },
+  {
+    "id": "P4-H10",
+    "desc": "GP kH 1.55\u21921.50 (reduce heading aggression on GP smooth curves)",
+    "total": 0,
+    "delta": -6989,
+    "decision": "\u274c REJECT(COLLISION)",
+    "insight": "\u274c REJECT(COLLISION) \u0394-6989. S-Curve: acc-872 sm-362; Figure-ish: acc-857 sm-361; Grand Prix: acc-863 sm-372",
+    "scores": {
+      "S-Curve": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Figure-ish": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      },
+      "Grand Prix": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      }
+    },
+    "timestamp": "2026-04-06T12:16:27.614604"
+  },
+  {
+    "id": "P4-H42",
+    "desc": "S-Curve betaSpeed 0.10\u21920.08 (smoother speed on tight S-turns)",
+    "total": 6899,
+    "delta": -90,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-90. S-Curve: acc-83 sm-7; Grand Prix: acc+1 sm+1",
+    "scores": {
+      "S-Curve": {
+        "acc": 789,
+        "smooth": 355,
+        "total": 2244
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T15:18:23.542690"
+  },
+  {
+    "id": "P4-H42",
+    "desc": "S-Curve betaSpeed 0.10\u21920.08 (smoother speed on tight S-turns)",
+    "total": 6899,
+    "delta": -90,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-90. S-Curve: acc-83 sm-7; Grand Prix: acc+1 sm+1",
+    "scores": {
+      "S-Curve": {
+        "acc": 789,
+        "smooth": 355,
+        "total": 2244
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T15:26:35.075695"
+  },
+  {
+    "id": "P4-H43",
+    "desc": "S-Curve betaSpeed 0.10\u21920.15 (faster speed on S-Curve)",
+    "total": 6969,
+    "delta": -20,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-20. S-Curve: acc-21 sm+1; Grand Prix: acc+1 sm+1",
+    "scores": {
+      "S-Curve": {
+        "acc": 851,
+        "smooth": 363,
+        "total": 2314
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 361,
+        "total": 2318
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T15:32:25.640623"
+  },
+  {
+    "id": "P4-H44",
+    "desc": "Figure-ish betaSpeed 0.10\u21920.15 (faster speed on bowtie transitions)",
+    "total": 6962,
+    "delta": 8,
+    "decision": "\u2705 KEEP",
+    "insight": "\u2705 KEEP \u0394+8. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 831,
+        "smooth": 360,
+        "total": 2291
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T16:22:35.678536"
+  },
+  {
+    "id": "P4-H45",
+    "desc": "GP betaSpeed 0.10\u21920.15 (faster speed response on GP)",
+    "total": 6962,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. Grand Prix: acc+1 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 831,
+        "smooth": 360,
+        "total": 2291
+      },
+      "Grand Prix": {
+        "acc": 865,
+        "smooth": 372,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T16:30:26.512399"
+  },
+  {
+    "id": "P4-H46",
+    "desc": "GP betaSpeed 0.10\u21920.20 (even faster speed on GP long straights)",
+    "total": 6962,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. Grand Prix: acc+1 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 831,
+        "smooth": 360,
+        "total": 2291
+      },
+      "Grand Prix": {
+        "acc": 865,
+        "smooth": 372,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T16:36:16.800122"
+  },
+  {
+    "id": "P4-H47",
+    "desc": "S-Curve forwardWindow 15\u219212 (tighter candidate window on hairpins)",
+    "total": 6962,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 831,
+        "smooth": 360,
+        "total": 2291
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T16:42:07.050837"
+  },
+  {
+    "id": "P4-H48",
+    "desc": "S-Curve forwardWindow 15\u219218 (wider window on S-Curve)",
+    "total": 6962,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 831,
+        "smooth": 360,
+        "total": 2291
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T16:47:57.289086"
+  },
+  {
+    "id": "P4-H49",
+    "desc": "Figure-ish forwardWindow 15\u219212 (tighter on dense bowtie to avoid branch jump)",
+    "total": 6962,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 831,
+        "smooth": 360,
+        "total": 2291
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T16:53:47.526359"
+  },
+  {
+    "id": "P4-H50",
+    "desc": "Figure-ish forwardWindow 15\u219218 (wider window on bowtie)",
+    "total": 6962,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 831,
+        "smooth": 360,
+        "total": 2291
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T16:59:37.777064"
+  },
+  {
+    "id": "P4-H51",
+    "desc": "GP forwardWindow 15\u219218 (wider window for GP long straights)",
+    "total": 6962,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 831,
+        "smooth": 360,
+        "total": 2291
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T17:05:28.017996"
+  },
+  {
+    "id": "P4-H52",
+    "desc": "GP forwardWindow 15\u219220 (even wider on GP)",
+    "total": 6962,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 831,
+        "smooth": 360,
+        "total": 2291
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T17:11:18.245273"
+  },
+  {
+    "id": "P4-H9",
+    "desc": "GP maxSteerStep 0.07\u21920.06 (catastrophic globally due to hairpins; GP has NONE)",
+    "total": 6960,
+    "delta": -2,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-2. Grand Prix: acc-4 sm+2",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 831,
+        "smooth": 360,
+        "total": 2291
+      },
+      "Grand Prix": {
+        "acc": 860,
+        "smooth": 375,
+        "total": 2335
+      }
+    },
+    "timestamp": "2026-04-06T17:17:08.465861"
+  },
+  {
+    "id": "P4-H54",
+    "desc": "GP maxSteerStep 0.07\u21920.065 (half step \u2014 safer intermediate)",
+    "total": 6962,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 831,
+        "smooth": 360,
+        "total": 2291
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T17:22:58.710038"
+  },
+  {
+    "id": "P4-H55",
+    "desc": "S-Curve maxSteerStep 0.07\u21920.08 (P3-H9 rejected at 0.08; retrying fresh)",
+    "total": 6954,
+    "delta": -8,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-8. S-Curve: acc-10 sm+2",
+    "scores": {
+      "S-Curve": {
+        "acc": 862,
+        "smooth": 364,
+        "total": 2326
+      },
+      "Figure-ish": {
+        "acc": 831,
+        "smooth": 360,
+        "total": 2291
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T17:28:48.971438"
+  },
+  {
+    "id": "P4-H10",
+    "desc": "GP kH 1.55\u21921.50 (reduce heading aggression on GP smooth curves)",
+    "total": 6963,
+    "delta": 1,
+    "decision": "\u2705 KEEP",
+    "insight": "\u2705 KEEP \u0394+1. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 831,
+        "smooth": 360,
+        "total": 2291
+      },
+      "Grand Prix": {
+        "acc": 865,
+        "smooth": 373,
+        "total": 2338
+      }
+    },
+    "timestamp": "2026-04-06T17:34:39.460920"
+  },
+  {
+    "id": "P4-H11",
+    "desc": "GP kH \u21921.45 (push lower; applies from current kH state)",
+    "total": 6965,
+    "delta": 2,
+    "decision": "\u2705 KEEP",
+    "insight": "\u2705 KEEP \u0394+2. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 831,
+        "smooth": 360,
+        "total": 2291
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 374,
+        "total": 2340
+      }
+    },
+    "timestamp": "2026-04-06T17:40:30.051037"
+  },
+  {
+    "id": "P4-H56",
+    "desc": "GP kH \u21921.40 (aggressive kH reduction on GP)",
+    "total": 6964,
+    "delta": -1,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-1. Grand Prix: acc-1 sm+0",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 831,
+        "smooth": 360,
+        "total": 2291
+      },
+      "Grand Prix": {
+        "acc": 865,
+        "smooth": 374,
+        "total": 2339
+      }
+    },
+    "timestamp": "2026-04-06T17:46:20.510495"
+  },
+  {
+    "id": "P4-H12",
+    "desc": "Figure-ish kH 1.70\u21921.65 (H28 showed F-ish+7 from kH reduction; isolated)",
+    "total": 6981,
+    "delta": 16,
+    "decision": "\u2705 KEEP",
+    "insight": "\u2705 KEEP \u0394+16. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 843,
+        "smooth": 364,
+        "total": 2307
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 374,
+        "total": 2340
+      }
+    },
+    "timestamp": "2026-04-06T17:52:11.013660"
+  },
+  {
+    "id": "P4-H13",
+    "desc": "Figure-ish kH \u21921.60 (push lower; from current kH state)",
+    "total": 6981,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. Figure-ish: acc-1 sm+1",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 842,
+        "smooth": 365,
+        "total": 2307
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 374,
+        "total": 2340
+      }
+    },
+    "timestamp": "2026-04-06T17:58:01.236293"
+  },
+  {
+    "id": "P4-H57",
+    "desc": "Figure-ish kH \u21921.55 (further reduction)",
+    "total": 6987,
+    "delta": 6,
+    "decision": "\u2705 KEEP",
+    "insight": "\u2705 KEEP \u0394+6. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 847,
+        "smooth": 366,
+        "total": 2313
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 374,
+        "total": 2340
+      }
+    },
+    "timestamp": "2026-04-06T18:03:51.670335"
+  },
+  {
+    "id": "P4-H58",
+    "desc": "S-Curve kH 1.70\u21921.65 (tiny step \u2014 very risky but isolated)",
+    "total": 6977,
+    "delta": -10,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-10. S-Curve: acc-13 sm+3",
+    "scores": {
+      "S-Curve": {
+        "acc": 859,
+        "smooth": 365,
+        "total": 2324
+      },
+      "Figure-ish": {
+        "acc": 847,
+        "smooth": 366,
+        "total": 2313
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 374,
+        "total": 2340
+      }
+    },
+    "timestamp": "2026-04-06T18:09:41.902141"
+  },
+  {
+    "id": "P4-H16",
+    "desc": "S-Curve kPH 0.25\u21920.30 (more path-heading correction on tight S-turns)",
+    "total": 6958,
+    "delta": -29,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-29. S-Curve: acc-23 sm-6",
+    "scores": {
+      "S-Curve": {
+        "acc": 849,
+        "smooth": 356,
+        "total": 2305
+      },
+      "Figure-ish": {
+        "acc": 847,
+        "smooth": 366,
+        "total": 2313
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 374,
+        "total": 2340
+      }
+    },
+    "timestamp": "2026-04-06T18:15:32.115439"
+  },
+  {
+    "id": "P4-H59",
+    "desc": "S-Curve kPH 0.25\u21920.20 (globally neutral; per-track lower for S-Curve)",
+    "total": 6961,
+    "delta": -26,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-26. S-Curve: acc-24 sm-2",
+    "scores": {
+      "S-Curve": {
+        "acc": 848,
+        "smooth": 360,
+        "total": 2308
+      },
+      "Figure-ish": {
+        "acc": 847,
+        "smooth": 366,
+        "total": 2313
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 374,
+        "total": 2340
+      }
+    },
+    "timestamp": "2026-04-06T18:21:22.359211"
+  },
+  {
+    "id": "P4-H15",
+    "desc": "Figure-ish kPH 0.25\u21920.20 (reduce path-heading oscillation on bowtie)",
+    "total": 6981,
+    "delta": -6,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-6. Figure-ish: acc-8 sm+2",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 839,
+        "smooth": 368,
+        "total": 2307
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 374,
+        "total": 2340
+      }
+    },
+    "timestamp": "2026-04-06T18:27:12.604622"
+  },
+  {
+    "id": "P4-H60",
+    "desc": "Figure-ish kPH 0.25\u21920.15 (aggressive reduction on bowtie)",
+    "total": 6996,
+    "delta": 9,
+    "decision": "\u2705 KEEP",
+    "insight": "\u2705 KEEP \u0394+9. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 852,
+        "smooth": 370,
+        "total": 2322
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 374,
+        "total": 2340
+      }
+    },
+    "timestamp": "2026-04-06T18:33:03.125212"
+  },
+  {
+    "id": "P4-H20",
+    "desc": "GP kPH 0.15\u21920.10 (lower from current 0.15 state)",
+    "total": 6997,
+    "delta": 1,
+    "decision": "\u2705 KEEP",
+    "insight": "\u2705 KEEP \u0394+1. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 852,
+        "smooth": 370,
+        "total": 2322
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T18:38:53.552998"
+  },
+  {
+    "id": "P4-H61",
+    "desc": "GP kPH 0.15\u21920.20 (increase from current 0.15 \u2014 might help accuracy)",
+    "total": 6993,
+    "delta": -4,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-4. Grand Prix: acc-3 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 852,
+        "smooth": 370,
+        "total": 2322
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 373,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T18:44:43.783043"
+  },
+  {
+    "id": "P4-H14",
+    "desc": "Figure-ish vSoft 0.70\u21920.65 (H25 hurt S-Curve -9; F-ish isolated test)",
+    "total": 6998,
+    "delta": 1,
+    "decision": "\u2705 KEEP",
+    "insight": "\u2705 KEEP \u0394+1. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 853,
+        "smooth": 370,
+        "total": 2323
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T18:50:34.269292"
+  },
+  {
+    "id": "P4-H62",
+    "desc": "Figure-ish vSoft 0.70\u21920.60 (more aggressive CT at low speed on bowtie)",
+    "total": 6998,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 853,
+        "smooth": 370,
+        "total": 2323
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T18:56:24.503019"
+  },
+  {
+    "id": "P4-H63",
+    "desc": "Figure-ish vSoft 0.70\u21920.75 (less CT at low speed on bowtie \u2014 mild increase)",
+    "total": 6997,
+    "delta": -1,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-1. Figure-ish: acc-1 sm+0",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 852,
+        "smooth": 370,
+        "total": 2322
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T19:02:14.738536"
+  },
+  {
+    "id": "P4-H64",
+    "desc": "GP vSoft 0.80\u21920.75 (globally rejected; GP wide curves may tolerate it)",
+    "total": 6998,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 853,
+        "smooth": 370,
+        "total": 2323
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T19:08:04.957171"
+  },
+  {
+    "id": "P4-H65",
+    "desc": "GP vSoft 0.80\u21920.70 (more CT at low speed on GP)",
+    "total": 6998,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 853,
+        "smooth": 370,
+        "total": 2323
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T19:13:55.204560"
+  },
+  {
+    "id": "P4-H66",
+    "desc": "S-Curve vSoft 0.80\u21920.85 (less CT at low speed \u2014 never tried HIGHER globally)",
+    "total": 6979,
+    "delta": -19,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-19. S-Curve: acc-15 sm-4",
+    "scores": {
+      "S-Curve": {
+        "acc": 857,
+        "smooth": 358,
+        "total": 2315
+      },
+      "Figure-ish": {
+        "acc": 853,
+        "smooth": 370,
+        "total": 2323
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T19:19:45.439120"
+  },
+  {
+    "id": "P4-H67",
+    "desc": "S-Curve vSoft 0.80\u21920.90 (even less CT \u2014 hairpins may benefit)",
+    "total": 6981,
+    "delta": -17,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-17. S-Curve: acc-13 sm-4",
+    "scores": {
+      "S-Curve": {
+        "acc": 859,
+        "smooth": 358,
+        "total": 2317
+      },
+      "Figure-ish": {
+        "acc": 853,
+        "smooth": 370,
+        "total": 2323
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T19:25:35.698282"
+  },
+  {
+    "id": "P4-H68",
+    "desc": "GP kCT 0.60\u21920.55 (less cross-track aggression \u2192 smoother GP arcs)",
+    "total": 6998,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 853,
+        "smooth": 370,
+        "total": 2323
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T19:31:25.967808"
+  },
+  {
+    "id": "P4-H69",
+    "desc": "GP kCT 0.60\u21920.50 (more aggressive reduction on GP)",
+    "total": 6998,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 853,
+        "smooth": 370,
+        "total": 2323
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T19:37:16.202492"
+  },
+  {
+    "id": "P4-H70",
+    "desc": "Figure-ish kCT 0.60\u21920.55 (P3-H8 tried 0.65\u2192-5; try LOWER direction)",
+    "total": 6996,
+    "delta": -2,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-2. Figure-ish: acc-2 sm+0",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 851,
+        "smooth": 370,
+        "total": 2321
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T19:43:06.504572"
+  },
+  {
+    "id": "P4-H71",
+    "desc": "S-Curve kCT 0.60\u21920.55 (P3-H4 tried 0.65\u2192-9; try LOWER on S-Curve)",
+    "total": 6989,
+    "delta": -9,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-9. S-Curve: acc-8 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 864,
+        "smooth": 361,
+        "total": 2325
+      },
+      "Figure-ish": {
+        "acc": 853,
+        "smooth": 370,
+        "total": 2323
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T19:48:56.755623"
+  },
+  {
+    "id": "P4-H19",
+    "desc": "GP steeringScale 0.52\u21920.50 (push lower for more smooth)",
+    "total": 6998,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 853,
+        "smooth": 370,
+        "total": 2323
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T19:54:47.008351"
+  },
+  {
+    "id": "P4-H72",
+    "desc": "GP steeringScale 0.52\u21920.48 (aggressive push on GP)",
+    "total": 6996,
+    "delta": -2,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-2. Grand Prix: acc-3 sm+1",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 853,
+        "smooth": 370,
+        "total": 2323
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 375,
+        "total": 2339
+      }
+    },
+    "timestamp": "2026-04-06T20:00:37.237684"
+  },
+  {
+    "id": "P4-H22",
+    "desc": "Figure-ish steeringScale 0.62\u21920.59 (slight reduction for F-ish)",
+    "total": 6999,
+    "delta": 1,
+    "decision": "\u2705 KEEP",
+    "insight": "\u2705 KEEP \u0394+1. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 853,
+        "smooth": 371,
+        "total": 2324
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T20:06:27.693678"
+  },
+  {
+    "id": "P4-H73",
+    "desc": "Figure-ish steeringScale 0.62\u21920.57 (match GP proven value in F-ish isolation)",
+    "total": 7002,
+    "delta": 3,
+    "decision": "\u2705 KEEP",
+    "insight": "\u2705 KEEP \u0394+3. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 855,
+        "smooth": 372,
+        "total": 2327
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T20:12:18.135001"
+  },
+  {
+    "id": "P4-H74",
+    "desc": "S-Curve steeringScale 0.62\u21920.60 (tiny reduction \u2014 H16 globally +1 noise)",
+    "total": 6993,
+    "delta": -9,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-9. S-Curve: acc-12 sm+3",
+    "scores": {
+      "S-Curve": {
+        "acc": 860,
+        "smooth": 365,
+        "total": 2325
+      },
+      "Figure-ish": {
+        "acc": 855,
+        "smooth": 372,
+        "total": 2327
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T20:18:08.370170"
+  },
+  {
+    "id": "P4-H17",
+    "desc": "GP alphaOffset -0.10\u2192-0.12 (more smoothing on GP in isolation)",
+    "total": 6999,
+    "delta": -3,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-3. Grand Prix: acc-4 sm+1",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 855,
+        "smooth": 372,
+        "total": 2327
+      },
+      "Grand Prix": {
+        "acc": 863,
+        "smooth": 375,
+        "total": 2338
+      }
+    },
+    "timestamp": "2026-04-06T20:23:58.603297"
+  },
+  {
+    "id": "P4-H75",
+    "desc": "S-Curve kTurnSlow 0.50\u21920.55 (slightly earlier slowdown on S-turns)",
+    "total": 6964,
+    "delta": -38,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-38. S-Curve: acc-33 sm-5",
+    "scores": {
+      "S-Curve": {
+        "acc": 839,
+        "smooth": 357,
+        "total": 2296
+      },
+      "Figure-ish": {
+        "acc": 855,
+        "smooth": 372,
+        "total": 2327
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T20:29:48.836789"
+  },
+  {
+    "id": "P4-H76",
+    "desc": "GP kTurnSlow 0.50\u21920.55 (slightly earlier slowdown on GP curves)",
+    "total": 7000,
+    "delta": -2,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-2. Grand Prix: acc-1 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 855,
+        "smooth": 372,
+        "total": 2327
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 373,
+        "total": 2339
+      }
+    },
+    "timestamp": "2026-04-06T20:35:39.073545"
+  },
+  {
+    "id": "P4-H77",
+    "desc": "Figure-ish kTurnSlow 0.50\u21920.55 (slightly earlier slowdown on bowtie)",
+    "total": 7007,
+    "delta": 5,
+    "decision": "\u2705 KEEP",
+    "insight": "\u2705 KEEP \u0394+5. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 372,
+        "total": 2332
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T20:41:29.512938"
+  },
+  {
+    "id": "P4-H78",
+    "desc": "GP kV 0.90\u21921.00 (more speed P-gain on GP long straights)",
+    "total": 7005,
+    "delta": -2,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-2. Grand Prix: acc-1 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 872,
+        "smooth": 362,
+        "total": 2334
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 372,
+        "total": 2332
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 373,
+        "total": 2339
+      }
+    },
+    "timestamp": "2026-04-06T20:47:19.910670"
+  },
+  {
+    "id": "P4-H79",
+    "desc": "S-Curve kV 0.90\u21920.95 (slightly more speed P-gain on S-Curve)",
+    "total": 7010,
+    "delta": 3,
+    "decision": "\u2705 KEEP",
+    "insight": "\u2705 KEEP \u0394+3. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 372,
+        "total": 2332
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T20:53:10.541014"
+  },
+  {
+    "id": "P4-H80",
+    "desc": "S-Curve betaHeading 0.30\u21920.28 (tiny step; 0.25 was catastrophic globally)",
+    "total": 7001,
+    "delta": -9,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-9. S-Curve: acc-8 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 867,
+        "smooth": 361,
+        "total": 2328
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 372,
+        "total": 2332
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T20:59:00.823725"
+  },
+  {
+    "id": "P4-H81",
+    "desc": "Figure-ish detourPathBlend 0.15\u21920.20 (tighter bypass arc \u2192 less acc loss)",
+    "total": 7007,
+    "delta": -3,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-3. Figure-ish: acc-3 sm+0",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 857,
+        "smooth": 372,
+        "total": 2329
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T21:04:51.060466"
+  },
+  {
+    "id": "P4-H82",
+    "desc": "Figure-ish detourPathBlend 0.15\u21920.25 (even tighter bypass on F-ish)",
+    "total": 7008,
+    "delta": -2,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-2. Figure-ish: acc-2 sm+0",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 858,
+        "smooth": 372,
+        "total": 2330
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T21:10:41.268322"
+  },
+  {
+    "id": "P4-H83",
+    "desc": "GP detourPathBlend 0.15\u21920.20 (tighter bypass arc on GP)",
+    "total": 7009,
+    "delta": -1,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-1. Grand Prix: acc+0 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 372,
+        "total": 2332
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 373,
+        "total": 2340
+      }
+    },
+    "timestamp": "2026-04-06T21:16:31.479039"
+  },
+  {
+    "id": "P4-H84",
+    "desc": "GP detourPathBlend 0.15\u21920.25 (even tighter on GP)",
+    "total": 7006,
+    "delta": -4,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-4. Grand Prix: acc-4 sm+0",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 372,
+        "total": 2332
+      },
+      "Grand Prix": {
+        "acc": 863,
+        "smooth": 374,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-06T21:22:21.699123"
+  },
+  {
+    "id": "P4-H85",
+    "desc": "Figure-ish rejoinTicks 20\u219215 (faster rejoin \u2192 more time on correct path)",
+    "total": 7010,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 372,
+        "total": 2332
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T21:28:11.899635"
+  },
+  {
+    "id": "P4-H86",
+    "desc": "Figure-ish rejoinTicks 20\u219225 (slower rejoin \u2192 more stable transition)",
+    "total": 7010,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 372,
+        "total": 2332
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T21:34:02.122409"
+  },
+  {
+    "id": "P4-H87",
+    "desc": "GP rejoinTicks 20\u219215 (faster rejoin on GP)",
+    "total": 7010,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 372,
+        "total": 2332
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T21:39:52.322621"
+  },
+  {
+    "id": "P4-H88",
+    "desc": "GP rejoinTicks 20\u219225 (slower but more stable rejoin on GP)",
+    "total": 7010,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 372,
+        "total": 2332
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T21:45:42.522768"
+  },
+  {
+    "id": "P4-H89",
+    "desc": "Figure-ish vObsSafe 2.3\u21922.0 (faster near obstacles \u2192 less decel loss)",
+    "total": 7009,
+    "delta": -1,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-1. Figure-ish: acc+0 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 371,
+        "total": 2331
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T21:51:32.747628"
+  },
+  {
+    "id": "P4-H90",
+    "desc": "Figure-ish vObsSafe 2.3\u21922.6 (slower near obstacles \u2192 safer bypass)",
+    "total": 7007,
+    "delta": -3,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-3. Figure-ish: acc-1 sm-2",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 859,
+        "smooth": 370,
+        "total": 2329
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T21:57:22.981043"
+  },
+  {
+    "id": "P4-H91",
+    "desc": "GP vObsSafe 2.3\u21922.0 (faster near GP obstacles)",
+    "total": 7007,
+    "delta": -3,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-3. Grand Prix: acc-2 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 372,
+        "total": 2332
+      },
+      "Grand Prix": {
+        "acc": 865,
+        "smooth": 373,
+        "total": 2338
+      }
+    },
+    "timestamp": "2026-04-06T22:03:13.228151"
+  },
+  {
+    "id": "P4-H92",
+    "desc": "GP vObsSafe 2.3\u21922.6 (slower near GP obstacles)",
+    "total": 7005,
+    "delta": -5,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-5. Grand Prix: acc-3 sm-2",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 372,
+        "total": 2332
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 372,
+        "total": 2336
+      }
+    },
+    "timestamp": "2026-04-06T22:09:03.450621"
+  },
+  {
+    "id": "P4-H93",
+    "desc": "Figure-ish Ndetect 3\u21922 (faster detection \u2192 shorter bypass duration)",
+    "total": 7012,
+    "delta": 2,
+    "decision": "\u2705 KEEP",
+    "insight": "\u2705 KEEP \u0394+2. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T22:14:53.878344"
+  },
+  {
+    "id": "P4-H94",
+    "desc": "Figure-ish Ndetect 3\u21924 (slower detection \u2192 only trigger on clear obstacle)",
+    "total": 7010,
+    "delta": -2,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-2. Figure-ish: acc+0 sm-2",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 372,
+        "total": 2332
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 374,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T22:20:44.110564"
+  },
+  {
+    "id": "P4-H95",
+    "desc": "GP Ndetect 3\u21922 (faster obstacle detection on GP)",
+    "total": 7013,
+    "delta": 1,
+    "decision": "\u2705 KEEP",
+    "insight": "\u2705 KEEP \u0394+1. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-06T22:26:34.703739"
+  },
+  {
+    "id": "P4-H96",
+    "desc": "GP Ndetect 3\u21924 (slower detection on GP)",
+    "total": 7010,
+    "delta": -3,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-3. Grand Prix: acc+0 sm-3",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 373,
+        "total": 2339
+      }
+    },
+    "timestamp": "2026-04-06T22:32:24.936634"
+  },
+  {
+    "id": "P4-H97",
+    "desc": "Figure-ish corridorHalfWidth 1.2\u21921.1 (narrower detection corridor; H_OBS1 tried 0.90\u2192collision)",
+    "total": 4671,
+    "delta": -2342,
+    "decision": "\u274c REJECT(COLLISION)",
+    "insight": "\u274c REJECT(COLLISION) \u0394-2342. Grand Prix: acc-866 sm-376",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 0,
+        "smooth": 0,
+        "total": 0
+      }
+    },
+    "timestamp": "2026-04-06T22:40:15.199357"
+  },
+  {
+    "id": "P4-H98",
+    "desc": "GP corridorHalfWidth 1.2\u21921.1 (narrower detection on GP)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-06T22:46:05.795195"
+  },
+  {
+    "id": "P4-H99",
+    "desc": "GP corridorHalfWidth 1.2\u21921.3 (wider detection \u2192 enter detour earlier)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-06T22:51:56.468092"
+  },
+  {
+    "id": "P4-H100",
+    "desc": "Figure-ish obsLookDist 5.0\u21924.0 (detect obstacles closer; less early distraction)",
+    "total": 7008,
+    "delta": -5,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-5. Figure-ish: acc-2 sm-3",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 858,
+        "smooth": 371,
+        "total": 2329
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-06T22:57:47.357625"
+  },
+  {
+    "id": "P4-H101",
+    "desc": "Figure-ish obsLookDist 5.0\u21926.0 (detect obstacles farther \u2192 more planning time)",
+    "total": 7001,
+    "delta": -12,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-12. Figure-ish: acc-10 sm-2",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 850,
+        "smooth": 372,
+        "total": 2322
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-06T23:03:38.176014"
+  },
+  {
+    "id": "P4-H102",
+    "desc": "GP obsLookDist 5.0\u21926.0 (earlier obstacle detection on GP long straights)",
+    "total": 6998,
+    "delta": -15,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-15. Grand Prix: acc-13 sm-2",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 853,
+        "smooth": 374,
+        "total": 2327
+      }
+    },
+    "timestamp": "2026-04-06T23:09:29.280462"
+  },
+  {
+    "id": "P4-H103",
+    "desc": "Figure-ish detourForward 1.0\u21921.2 (more forward push during bypass)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-06T23:15:20.409342"
+  },
+  {
+    "id": "P4-H104",
+    "desc": "GP detourForward 1.0\u21921.2 (more forward push during GP bypass)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-06T23:21:11.566358"
+  },
+  {
+    "id": "P4-H105",
+    "desc": "Figure-ish bypassMaxScale 1.35\u21921.25 (tighter aim; H43b globally -48; per-track test)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-06T23:27:02.533846"
+  },
+  {
+    "id": "P4-H106",
+    "desc": "GP bypassMaxScale 1.35\u21921.25 (tighter aim on GP)",
+    "total": 7012,
+    "delta": -1,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-1. Grand Prix: acc+0 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 375,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-06T23:32:53.584675"
+  },
+  {
+    "id": "P4-H107",
+    "desc": "Figure-ish rejoinCTThresh 0.6\u21920.4 (exit rejoin earlier when near path)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-06T23:38:44.693436"
+  },
+  {
+    "id": "P4-H108",
+    "desc": "GP rejoinCTThresh 0.6\u21920.4 (earlier rejoin exit on GP)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-06T23:44:36.101991"
+  },
+  {
+    "id": "P4-H109",
+    "desc": "Figure-ish modeTimeoutTicks 90\u219260 (shorter failsafe reset in detour)",
+    "total": 7012,
+    "delta": -1,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-1. Figure-ish: acc+0 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 373,
+        "total": 2333
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-06T23:50:27.218905"
+  },
+  {
+    "id": "P4-H110",
+    "desc": "GP modeTimeoutTicks 90\u219260 (shorter failsafe on GP)",
+    "total": 7010,
+    "delta": -3,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-3. Grand Prix: acc+0 sm-3",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 373,
+        "total": 2339
+      }
+    },
+    "timestamp": "2026-04-06T23:56:18.203966"
+  },
+  {
+    "id": "P4-H111",
+    "desc": "GP steeringScale 0.52\u21920.45 (aggressive push; GP wide curves might handle it)",
+    "total": 7010,
+    "delta": -3,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-3. Grand Prix: acc-5 sm+2",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 861,
+        "smooth": 378,
+        "total": 2339
+      }
+    },
+    "timestamp": "2026-04-07T00:02:09.264633"
+  },
+  {
+    "id": "P4-H112",
+    "desc": "GP turnRef 1.1\u21921.0 (slightly earlier slowdown on GP curves only)",
+    "total": 7012,
+    "delta": -1,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-1. Grand Prix: acc+0 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 375,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-07T00:08:00.238062"
+  },
+  {
+    "id": "P4-H113",
+    "desc": "S-Curve turnRef 1.1\u21921.2 (later slowdown trigger on S-Curve)",
+    "total": 7000,
+    "delta": -13,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-13. S-Curve: acc-16 sm+3",
+    "scores": {
+      "S-Curve": {
+        "acc": 859,
+        "smooth": 365,
+        "total": 2324
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T00:13:51.269254"
+  },
+  {
+    "id": "P4-H114",
+    "desc": "Figure-ish backWindow 2\u21923 (slightly more backward search on dense bowtie)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T00:19:42.166034"
+  },
+  {
+    "id": "P4-H115",
+    "desc": "GP backWindow 2\u21923 (slightly more backward search on GP)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T00:25:36.138024"
+  },
+  {
+    "id": "P4-H116",
+    "desc": "Figure-ish rejoinMinIndexAdvance 2\u21923 (require more forward progress before rejoin exit)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T00:31:30.222650"
+  },
+  {
+    "id": "P4-H117",
+    "desc": "GP rejoinMinIndexAdvance 2\u21921 (exit rejoin sooner on GP)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T00:37:24.651982"
+  },
+  {
+    "id": "P4-H118",
+    "desc": "GP vMaxCap 6.0\u21926.5 (allow faster on GP long straights)",
+    "total": 7005,
+    "delta": -8,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-8. Grand Prix: acc-6 sm-2",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      }
+    },
+    "timestamp": "2026-04-07T00:43:19.399717"
+  },
+  {
+    "id": "P4-H119",
+    "desc": "GP vMaxCap 6.0\u21925.5 (slightly slower on GP \u2192 more accuracy)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. Grand Prix: acc+1 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 867,
+        "smooth": 375,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T00:49:13.987118"
+  },
+  {
+    "id": "P4-H120",
+    "desc": "GP safetyMargin 0.40\u21920.38 (tiny reduction; GP wider bypass geometry)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T00:55:08.781977"
+  },
+  {
+    "id": "P4-E1",
+    "desc": "GP combo: maxSteerStep=0.06 + steeringScale=0.50 + kH=1.45",
+    "total": 7012,
+    "delta": -1,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-1. Grand Prix: acc-3 sm+2",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 863,
+        "smooth": 378,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-07T01:01:03.193624"
+  },
+  {
+    "id": "P4-E2",
+    "desc": "GP combo: maxSteerStep=0.06 + steeringScale=0.52 + alphaOffset=-0.12",
+    "total": 7008,
+    "delta": -5,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-5. Grand Prix: acc-7 sm+2",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 859,
+        "smooth": 378,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-07T01:06:57.689948"
+  },
+  {
+    "id": "P4-E3",
+    "desc": "GP obstacle combo: detourPathBlend=0.20 + rejoinTicks=15 + vObsSafe=2.0",
+    "total": 7011,
+    "delta": -2,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-2. Grand Prix: acc-1 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 865,
+        "smooth": 375,
+        "total": 2340
+      }
+    },
+    "timestamp": "2026-04-07T01:12:52.724872"
+  },
+  {
+    "id": "P4-E4",
+    "desc": "F-ish combo: kH=1.60 + kPH=0.20 (H28 showed both together helped F-ish +7)",
+    "total": 7010,
+    "delta": -3,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-3. Figure-ish: acc-1 sm-2",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 859,
+        "smooth": 372,
+        "total": 2331
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T01:18:47.273478"
+  },
+  {
+    "id": "P4-E5",
+    "desc": "F-ish combo: kH=1.60 + vSoft=0.65 (lower kH + more CT at low speed)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. Figure-ish: acc+1 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 861,
+        "smooth": 373,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T01:24:41.978486"
+  },
+  {
+    "id": "P4-E6",
+    "desc": "F-ish obstacle combo: detourPathBlend=0.20 + rejoinTicks=15 + Ndetect=2",
+    "total": 7010,
+    "delta": -3,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-3. Figure-ish: acc-2 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 858,
+        "smooth": 373,
+        "total": 2331
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T01:30:36.801576"
+  },
+  {
+    "id": "P4-E7",
+    "desc": "S-Curve combo: kLookSpeed=0.15 + kPH=0.30 + betaPos=0.15",
+    "total": 6949,
+    "delta": -64,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-64. S-Curve: acc-69 sm+5",
+    "scores": {
+      "S-Curve": {
+        "acc": 806,
+        "smooth": 367,
+        "total": 2273
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T01:36:31.007821"
+  },
+  {
+    "id": "P4-E8",
+    "desc": "S-Curve combo: alphaOffset=-0.12 + betaPos=0.15 (more smoothing)",
+    "total": 6971,
+    "delta": -42,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-42. S-Curve: acc-49 sm+7",
+    "scores": {
+      "S-Curve": {
+        "acc": 826,
+        "smooth": 369,
+        "total": 2295
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T01:42:25.515483"
+  },
+  {
+    "id": "P4-E9",
+    "desc": "GP combo: kH=1.45 + betaSpeed=0.15 + betaPos=0.15",
+    "total": 7008,
+    "delta": -5,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-5. Grand Prix: acc-5 sm+0",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 861,
+        "smooth": 376,
+        "total": 2337
+      }
+    },
+    "timestamp": "2026-04-07T01:48:20.088894"
+  },
+  {
+    "id": "P4-E10",
+    "desc": "GP full smooth: maxSteerStep=0.06 + kH=1.45 + kPH=0.10 + steeringScale=0.50",
+    "total": 7012,
+    "delta": -1,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-1. Grand Prix: acc-3 sm+2",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 863,
+        "smooth": 378,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-07T01:54:14.690201"
+  },
+  {
+    "id": "P4-F1",
+    "desc": "F-ish bypass tight: detourPathBlend=0.25 + safetyMargin=0.38 + rejoinTicks=15",
+    "total": 7009,
+    "delta": -4,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-4. Figure-ish: acc-2 sm-2",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 858,
+        "smooth": 372,
+        "total": 2330
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T02:00:09.930056"
+  },
+  {
+    "id": "P4-F2",
+    "desc": "F-ish bypass fast: Ndetect=2 + vObsSafe=2.0 + rejoinCTThresh=0.4",
+    "total": 7011,
+    "delta": -2,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-2. Figure-ish: acc+0 sm-2",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 372,
+        "total": 2332
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T02:06:03.838261"
+  },
+  {
+    "id": "P4-F3",
+    "desc": "F-ish bypass tight+fast combo: detourPathBlend=0.25 + Ndetect=2 + rejoinTicks=15 + vObsSafe=2.0",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. Figure-ish: acc+2 sm-2",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 862,
+        "smooth": 372,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T02:11:58.736213"
+  },
+  {
+    "id": "P4-F4",
+    "desc": "F-ish bypass max tight: detourPathBlend=0.30 + rejoinTicks=12 (push limits)",
+    "total": 6411,
+    "delta": -602,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-602. Figure-ish: acc-2 sm+0",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 858,
+        "smooth": 374,
+        "total": 1732
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T02:17:53.325509"
+  },
+  {
+    "id": "P4-F5",
+    "desc": "F-ish bypass geometry: maxDetourFromProj 2.2\u21921.8 (tighter detour reach)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T02:23:48.043822"
+  },
+  {
+    "id": "P4-F6",
+    "desc": "F-ish bypass geometry: maxLateralFromPath 1.7\u21921.6 (narrower lateral \u2014 risky)",
+    "total": 7011,
+    "delta": -2,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-2. Figure-ish: acc-1 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 859,
+        "smooth": 373,
+        "total": 2332
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T02:29:41.493775"
+  },
+  {
+    "id": "P4-F7",
+    "desc": "GP bypass tight: detourPathBlend=0.25 + safetyMargin=0.38 + rejoinTicks=15",
+    "total": 7010,
+    "delta": -3,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-3. Grand Prix: acc-2 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 375,
+        "total": 2339
+      }
+    },
+    "timestamp": "2026-04-07T02:35:34.685989"
+  },
+  {
+    "id": "P4-F8",
+    "desc": "GP bypass fast: Ndetect=2 + vObsSafe=2.0 + rejoinCTThresh=0.4",
+    "total": 7011,
+    "delta": -2,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-2. Grand Prix: acc-1 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 865,
+        "smooth": 375,
+        "total": 2340
+      }
+    },
+    "timestamp": "2026-04-07T02:41:28.237839"
+  },
+  {
+    "id": "P4-F9",
+    "desc": "GP bypass tight+fast combo: detourPathBlend=0.25 + Ndetect=2 + rejoinTicks=15 + vObsSafe=2.0",
+    "total": 7010,
+    "delta": -3,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-3. Grand Prix: acc-2 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 375,
+        "total": 2339
+      }
+    },
+    "timestamp": "2026-04-07T02:47:22.421754"
+  },
+  {
+    "id": "P4-F10",
+    "desc": "GP bypass geometry: maxDetourFromProj 2.2\u21921.8 (tighter detour reach on GP)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T02:53:16.831519"
+  },
+  {
+    "id": "P4-F11",
+    "desc": "GP bypass geometry: maxLateralFromPath 1.7\u21921.6 (narrower lateral on GP \u2014 risky)",
+    "total": 7012,
+    "delta": -1,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-1. Grand Prix: acc+0 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 375,
+        "total": 2341
+      }
+    },
+    "timestamp": "2026-04-07T02:59:11.500997"
+  },
+  {
+    "id": "P4-F12",
+    "desc": "F-ish bypassAngleMaxDeg 70\u219280 (wider arc window on bowtie)",
+    "total": 7011,
+    "delta": -2,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-2. Figure-ish: acc-1 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 859,
+        "smooth": 373,
+        "total": 2332
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T03:05:05.652234"
+  },
+  {
+    "id": "P4-F13",
+    "desc": "GP bypassAngleMaxDeg 70\u219280 (wider arc window on GP)",
+    "total": 7013,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 860,
+        "smooth": 374,
+        "total": 2334
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T03:11:00.356596"
+  },
+  {
+    "id": "P4-F14",
+    "desc": "F-ish bypassMinScale 0.75\u21920.65 (tighter inner aim on bowtie bypass)",
+    "total": 7014,
+    "delta": 1,
+    "decision": "\u2705 KEEP",
+    "insight": "\u2705 KEEP \u0394+1. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 861,
+        "smooth": 374,
+        "total": 2335
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T03:16:56.318465"
+  },
+  {
+    "id": "P4-F15",
+    "desc": "GP bypassMinScale 0.75\u21920.65 (tighter inner aim on GP bypass)",
+    "total": 7014,
+    "delta": 0,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394+0. no component change",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 861,
+        "smooth": 374,
+        "total": 2335
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T03:22:50.648771"
+  },
+  {
+    "id": "P4-F16",
+    "desc": "F-ish full obstacle: detourPathBlend=0.25+rejoinTicks=15+Ndetect=2+vObsSafe=2.0+rejoinCTThresh=0.4",
+    "total": 7012,
+    "delta": -2,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-2. Figure-ish: acc+0 sm-2",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 861,
+        "smooth": 372,
+        "total": 2333
+      },
+      "Grand Prix": {
+        "acc": 866,
+        "smooth": 376,
+        "total": 2342
+      }
+    },
+    "timestamp": "2026-04-07T03:28:44.381851"
+  },
+  {
+    "id": "P4-F17",
+    "desc": "GP full obstacle: detourPathBlend=0.25+rejoinTicks=15+Ndetect=2+vObsSafe=2.0+rejoinCTThresh=0.4",
+    "total": 7011,
+    "delta": -3,
+    "decision": "\u274c REJECT",
+    "insight": "\u274c REJECT \u0394-3. Grand Prix: acc-2 sm-1",
+    "scores": {
+      "S-Curve": {
+        "acc": 875,
+        "smooth": 362,
+        "total": 2337
+      },
+      "Figure-ish": {
+        "acc": 861,
+        "smooth": 374,
+        "total": 2335
+      },
+      "Grand Prix": {
+        "acc": 864,
+        "smooth": 375,
+        "total": 2339
+      }
+    },
+    "timestamp": "2026-04-07T03:34:38.939566"
+  }
+]
